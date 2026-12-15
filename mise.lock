@@ -365,44 +365,51 @@ checksum = "sha256:178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1
 url = "https://dl.google.com/go/go1.27.4.windows-amd64.zip"
 
 [[tools.hcloud]]
-version = "1.70.1"
+version = "1.72.1"
 backend = "aqua:hetznercloud/cli"
 specifiers = ["latest"]
 
 [tools.hcloud."platforms.linux-arm64"]
-checksum = "sha256:c9dbc00158d31131527e9ac5cb59b835fe8275ab7922f627d81b4e9bc2a2cebb"
-url = "https://github.com/hetznercloud/cli/releases/download/v1.70.1/hcloud-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/615003293"
+checksum = "sha256:679a7a1bf8b59d4a4c4228e0f9c7ef59c0f2e5e85fd9d12a52fba3687a89ff24"
+checksum_source = "mise-versions"
+url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763487"
 
 [tools.hcloud."platforms.linux-arm64-musl"]
-checksum = "sha256:c9dbc00158d31131527e9ac5cb59b835fe8275ab7922f627d81b4e9bc2a2cebb"
-url = "https://github.com/hetznercloud/cli/releases/download/v1.70.1/hcloud-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/615003293"
+checksum = "sha256:679a7a1bf8b59d4a4c4228e0f9c7ef59c0f2e5e85fd9d12a52fba3687a89ff24"
+checksum_source = "mise-versions"
+url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763487"
 
 [tools.hcloud."platforms.linux-x64"]
-checksum = "sha256:85182e0d51f9a26abeefd79b37de8a7fb51215d54c59ee290c3c9141e8aa887e"
-url = "https://github.com/hetznercloud/cli/releases/download/v1.70.1/hcloud-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/615003263"
+checksum = "sha256:5b2fa697a333166b316444524d0e3763c9f94240d079acdef9519666c6a74a10"
+checksum_source = "mise-versions"
+url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763426"
 
 [tools.hcloud."platforms.linux-x64-musl"]
-checksum = "sha256:85182e0d51f9a26abeefd79b37de8a7fb51215d54c59ee290c3c9141e8aa887e"
-url = "https://github.com/hetznercloud/cli/releases/download/v1.70.1/hcloud-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/615003263"
+checksum = "sha256:5b2fa697a333166b316444524d0e3763c9f94240d079acdef9519666c6a74a10"
+checksum_source = "mise-versions"
+url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763426"
 
 [tools.hcloud."platforms.macos-arm64"]
-checksum = "sha256:8b6f86e5f344acde2f127b96c32f39b95731c98ecef67c69e69fe4614a674e8a"
-url = "https://github.com/hetznercloud/cli/releases/download/v1.70.1/hcloud-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/615003298"
+checksum = "sha256:d29d66796fb8f85055cac6e9c164bdb0503309127e795f156db9cf24b08c11db"
+checksum_source = "mise-versions"
+url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763645"
 
 [tools.hcloud."platforms.macos-x64"]
-checksum = "sha256:c1d131b59c57d1ceba650637e0f1635214f78429cb0d98d502087b88caa50ff4"
-url = "https://github.com/hetznercloud/cli/releases/download/v1.70.1/hcloud-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/615003181"
+checksum = "sha256:9a64c6b91d3448d330c9bd0c75483b04af4d0391a3a73423227d880f6edf545d"
+checksum_source = "mise-versions"
+url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763506"
 
 [tools.hcloud."platforms.windows-x64"]
-checksum = "sha256:a8c7325062f14aa882260d23d00d0d222d61cf4096471deaa507409bc455782a"
-url = "https://github.com/hetznercloud/cli/releases/download/v1.70.1/hcloud-windows-amd64.zip"
-url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/615003270"
+checksum = "sha256:6d8ab5474134b73fff705bdca1dff0da1a3c900f0dd6d5184a90ac64cc5549a6"
+checksum_source = "mise-versions"
+url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-windows-amd64.zip"
+url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763430"
 
 [[tools.helm]]
 version = "4.2.4"
