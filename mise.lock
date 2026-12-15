@@ -56,43 +56,36 @@ specifiers = ["latest"]
 
 [tools."aqua:cilium/hubble"."platforms.linux-arm64"]
 checksum = "sha256:6fbc624ae32749d2e9f7021ffbc2c1ea3fb08c308c26f64e901e044285c03bf4"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009814"
 
 [tools."aqua:cilium/hubble"."platforms.linux-arm64-musl"]
 checksum = "sha256:6fbc624ae32749d2e9f7021ffbc2c1ea3fb08c308c26f64e901e044285c03bf4"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009814"
 
 [tools."aqua:cilium/hubble"."platforms.linux-x64"]
 checksum = "sha256:d69b44afe87cb66d10c6e45b03c0c8e2996d78f1c41b7b968d7d96c03ea4b12f"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009817"
 
 [tools."aqua:cilium/hubble"."platforms.linux-x64-musl"]
 checksum = "sha256:d69b44afe87cb66d10c6e45b03c0c8e2996d78f1c41b7b968d7d96c03ea4b12f"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009817"
 
 [tools."aqua:cilium/hubble"."platforms.macos-arm64"]
 checksum = "sha256:956323d39eabd372b836c9648250fd44341082ccd0aebb12177b6fb222cad9be"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009815"
 
 [tools."aqua:cilium/hubble"."platforms.macos-x64"]
 checksum = "sha256:0e46db9a5dd407548f21b22b4db249f8fec35e6ef18a72becf79f614adb82c0e"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-darwin-amd64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009812"
 
 [tools."aqua:cilium/hubble"."platforms.windows-x64"]
 checksum = "sha256:335e4b5897a9e07becbb1940d465fe4b8ce7a077fb87cd27fcbc3d9784f12507"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-windows-amd64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009805"
 
@@ -103,43 +96,36 @@ specifiers = ["latest"]
 
 [tools.argocd."platforms.linux-arm64"]
 checksum = "sha256:00f13d0d5d84b8c9652613573027a19f9034dc6a8fc98c8113df3d4919de7027"
-checksum_source = "mise-versions"
 url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-arm64"
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852367"
 
 [tools.argocd."platforms.linux-arm64-musl"]
 checksum = "sha256:00f13d0d5d84b8c9652613573027a19f9034dc6a8fc98c8113df3d4919de7027"
-checksum_source = "mise-versions"
 url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-arm64"
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852367"
 
 [tools.argocd."platforms.linux-x64"]
 checksum = "sha256:7d501846c7fadf6e2cd3d077fb522f5464f9000b795c0530a154ed080dba8a51"
-checksum_source = "mise-versions"
 url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-amd64"
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852383"
 
 [tools.argocd."platforms.linux-x64-musl"]
 checksum = "sha256:7d501846c7fadf6e2cd3d077fb522f5464f9000b795c0530a154ed080dba8a51"
-checksum_source = "mise-versions"
 url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-amd64"
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852383"
 
 [tools.argocd."platforms.macos-arm64"]
 checksum = "sha256:b13b5c39a353e522c5d4390cbba6808b4b383c3043b411d7143fe100a2840817"
-checksum_source = "mise-versions"
 url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-darwin-arm64"
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857853108"
 
 [tools.argocd."platforms.macos-x64"]
 checksum = "sha256:3d9a97c2ffba4b9064b83811295eee35aa4a2fc80249eb7bf36f61e69dc4c500"
-checksum_source = "mise-versions"
 url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-darwin-amd64"
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852378"
 
 [tools.argocd."platforms.windows-x64"]
 checksum = "sha256:938f169cbbb128df1346154da2dd65d52e844b07dd48dfcf3afc521f77a1abb0"
-checksum_source = "mise-versions"
 url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-windows-amd64.exe"
 url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852374"
 
@@ -272,43 +258,36 @@ specifiers = ["latest"]
 
 [tools."github:robusta-dev/krr"."platforms.linux-arm64"]
 checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
-checksum_source = "mise-versions"
 url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
 url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.linux-arm64-musl"]
 checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
-checksum_source = "mise-versions"
 url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
 url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.linux-x64"]
 checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
-checksum_source = "mise-versions"
 url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
 url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.linux-x64-musl"]
 checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
-checksum_source = "mise-versions"
 url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
 url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.macos-arm64"]
 checksum = "sha256:b6467ba3cbb99af5c1c6ea060025e902e89803419a75f211b6f0dfaa72f337ba"
-checksum_source = "mise-versions"
 url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-macos-15-intel-v1.31.3.zip"
 url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710204575"
 
 [tools."github:robusta-dev/krr"."platforms.macos-x64"]
 checksum = "sha256:b6467ba3cbb99af5c1c6ea060025e902e89803419a75f211b6f0dfaa72f337ba"
-checksum_source = "mise-versions"
 url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-macos-15-intel-v1.31.3.zip"
 url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710204575"
 
 [tools."github:robusta-dev/krr"."platforms.windows-x64"]
 checksum = "sha256:62d88ed63ee0286a13b220f2921cdb3ea20443f1860a38a57536255e8b0e5bf4"
-checksum_source = "mise-versions"
 url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-windows-latest-v1.31.3.zip"
 url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710197500"
 
@@ -392,43 +371,36 @@ specifiers = ["latest"]
 
 [tools.hcloud."platforms.linux-arm64"]
 checksum = "sha256:679a7a1bf8b59d4a4c4228e0f9c7ef59c0f2e5e85fd9d12a52fba3687a89ff24"
-checksum_source = "mise-versions"
 url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763487"
 
 [tools.hcloud."platforms.linux-arm64-musl"]
 checksum = "sha256:679a7a1bf8b59d4a4c4228e0f9c7ef59c0f2e5e85fd9d12a52fba3687a89ff24"
-checksum_source = "mise-versions"
 url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763487"
 
 [tools.hcloud."platforms.linux-x64"]
 checksum = "sha256:5b2fa697a333166b316444524d0e3763c9f94240d079acdef9519666c6a74a10"
-checksum_source = "mise-versions"
 url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763426"
 
 [tools.hcloud."platforms.linux-x64-musl"]
 checksum = "sha256:5b2fa697a333166b316444524d0e3763c9f94240d079acdef9519666c6a74a10"
-checksum_source = "mise-versions"
 url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763426"
 
 [tools.hcloud."platforms.macos-arm64"]
 checksum = "sha256:d29d66796fb8f85055cac6e9c164bdb0503309127e795f156db9cf24b08c11db"
-checksum_source = "mise-versions"
 url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763645"
 
 [tools.hcloud."platforms.macos-x64"]
 checksum = "sha256:9a64c6b91d3448d330c9bd0c75483b04af4d0391a3a73423227d880f6edf545d"
-checksum_source = "mise-versions"
 url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-darwin-amd64.tar.gz"
 url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763506"
 
 [tools.hcloud."platforms.windows-x64"]
 checksum = "sha256:6d8ab5474134b73fff705bdca1dff0da1a3c900f0dd6d5184a90ac64cc5549a6"
-checksum_source = "mise-versions"
 url = "https://github.com/hetznercloud/cli/releases/download/v1.72.1/hcloud-windows-amd64.zip"
 url_api = "https://api.github.com/repos/hetznercloud/cli/releases/assets/826763430"
 
@@ -599,43 +571,36 @@ specifiers = ["latest"]
 
 [tools.k9s."platforms.linux-arm64"]
 checksum = "sha256:02f77292730706f30448a7ed30024558505b889a8d04d0a33fbb89ee9a1d3acc"
-checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831074"
 
 [tools.k9s."platforms.linux-arm64-musl"]
 checksum = "sha256:02f77292730706f30448a7ed30024558505b889a8d04d0a33fbb89ee9a1d3acc"
-checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831074"
 
 [tools.k9s."platforms.linux-x64"]
 checksum = "sha256:5a85507b091a02d5891c90c2265d94f3ceb87b37bd9104f463fb919e7d71c53d"
-checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831085"
 
 [tools.k9s."platforms.linux-x64-musl"]
 checksum = "sha256:5a85507b091a02d5891c90c2265d94f3ceb87b37bd9104f463fb919e7d71c53d"
-checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831085"
 
 [tools.k9s."platforms.macos-arm64"]
 checksum = "sha256:5a4c07e8c3192791ff0a84b1a61741ae3991830bf01b5d4753d0427af147a3ed"
-checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831091"
 
 [tools.k9s."platforms.macos-x64"]
 checksum = "sha256:2bce2cb1104d65a6d20ad96c336183b2d4f5f94664c751f5f95d946f650f4140"
-checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Darwin_amd64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831080"
 
 [tools.k9s."platforms.windows-x64"]
 checksum = "sha256:054cf1ccfb98971d7518ebe35006b1f61cf3e08cab16a7f82ee69d2cff01e226"
-checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Windows_amd64.zip"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831083"
 
@@ -719,43 +684,36 @@ specifiers = ["0.41.2"]
 
 [tools.kubeseal."platforms.linux-arm64"]
 checksum = "sha256:8a73c0b252f6c0e8752a7a749da51f55a6e99dc5603e3bd29ed3c00ff9e82db2"
-checksum_source = "mise-versions"
 url = "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/bitnami/sealed-secrets/releases/assets/678156095"
 
 [tools.kubeseal."platforms.linux-arm64-musl"]
 checksum = "sha256:8a73c0b252f6c0e8752a7a749da51f55a6e99dc5603e3bd29ed3c00ff9e82db2"
-checksum_source = "mise-versions"
 url = "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/bitnami/sealed-secrets/releases/assets/678156095"
 
 [tools.kubeseal."platforms.linux-x64"]
 checksum = "sha256:666b5db6788ad1dedb56e2d97064e1cc3779aa77bbd6f4b56b62beeb1941ed79"
-checksum_source = "mise-versions"
 url = "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/bitnami/sealed-secrets/releases/assets/678156109"
 
 [tools.kubeseal."platforms.linux-x64-musl"]
 checksum = "sha256:666b5db6788ad1dedb56e2d97064e1cc3779aa77bbd6f4b56b62beeb1941ed79"
-checksum_source = "mise-versions"
 url = "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/bitnami/sealed-secrets/releases/assets/678156109"
 
 [tools.kubeseal."platforms.macos-arm64"]
 checksum = "sha256:4f9ce57bb69c419f1a94e88e0d2d5755b395f7926e34d99bf91bc8e084e27ae4"
-checksum_source = "mise-versions"
 url = "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/bitnami/sealed-secrets/releases/assets/678156090"
 
 [tools.kubeseal."platforms.macos-x64"]
 checksum = "sha256:e0f74cde61699a33c6c3e35ffa0733e7aa6bbcfcd81dab7dbffaa3c98f6764eb"
-checksum_source = "mise-versions"
 url = "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-darwin-amd64.tar.gz"
 url_api = "https://api.github.com/repos/bitnami/sealed-secrets/releases/assets/678156029"
 
 [tools.kubeseal."platforms.windows-x64"]
 checksum = "sha256:024375f645364b45fd543468885ed2b589fd3d04c721026e136605cebce58a3c"
-checksum_source = "mise-versions"
 url = "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-windows-amd64.tar.gz"
 url_api = "https://api.github.com/repos/bitnami/sealed-secrets/releases/assets/678156023"
 
@@ -853,43 +811,36 @@ specifiers = ["latest"]
 
 [tools.opentofu."platforms.linux-arm64"]
 checksum = "sha256:f161e2190a1b1c743748bc73acb2a0d9f139e01334d10fbf5213ced0cf7484aa"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177090"
 
 [tools.opentofu."platforms.linux-arm64-musl"]
 checksum = "sha256:f161e2190a1b1c743748bc73acb2a0d9f139e01334d10fbf5213ced0cf7484aa"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177090"
 
 [tools.opentofu."platforms.linux-x64"]
 checksum = "sha256:a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176762"
 
 [tools.opentofu."platforms.linux-x64-musl"]
 checksum = "sha256:a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176762"
 
 [tools.opentofu."platforms.macos-arm64"]
 checksum = "sha256:c8ee182ccaef2385133724d5267143aa209908f959abfa90be327348f21d9c4e"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176181"
 
 [tools.opentofu."platforms.macos-x64"]
 checksum = "sha256:d0710fc9792e7a5ff5b4d5e04a60c509c0bcb36cb85dbcb7c762e63a8c64597b"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176185"
 
 [tools.opentofu."platforms.windows-x64"]
 checksum = "sha256:fdc03676ac0eca055f540a09d219e5bcbf01572cda9aa03649ede388cd8b385d"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_windows_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177535"
 
@@ -980,43 +931,36 @@ specifiers = ["latest"]
 
 [tools.shellcheck."platforms.linux-arm64"]
 checksum = "sha256:ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
-checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569078"
 
 [tools.shellcheck."platforms.linux-arm64-musl"]
 checksum = "sha256:ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
-checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569078"
 
 [tools.shellcheck."platforms.linux-x64"]
 checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
-checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [tools.shellcheck."platforms.linux-x64-musl"]
 checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
-checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [tools.shellcheck."platforms.macos-arm64"]
 checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
-checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
 [tools.shellcheck."platforms.macos-x64"]
 checksum = "sha256:31b90f7479ff233e612e5a30b8120bd16194bc7453e9dfdbec40328ad791850a"
-checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569011"
 
 [tools.shellcheck."platforms.windows-x64"]
 checksum = "sha256:42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507"
-checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569174"
 
@@ -1121,43 +1065,36 @@ specifiers = ["1.19.0"]
 
 [tools.velero."platforms.linux-arm64"]
 checksum = "sha256:bd713bd4f616f47f18f1dad9ee85728e1158a95b213ca21356319401a4a8893e"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781875644"
 
 [tools.velero."platforms.linux-arm64-musl"]
 checksum = "sha256:bd713bd4f616f47f18f1dad9ee85728e1158a95b213ca21356319401a4a8893e"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781875644"
 
 [tools.velero."platforms.linux-x64"]
 checksum = "sha256:048d6965f152e9fe3e39e290caa3e8297009eaaa071946ff414417de20281ffe"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781896390"
 
 [tools.velero."platforms.linux-x64-musl"]
 checksum = "sha256:048d6965f152e9fe3e39e290caa3e8297009eaaa071946ff414417de20281ffe"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781896390"
 
 [tools.velero."platforms.macos-arm64"]
 checksum = "sha256:fb76e79df2baa07b8094454383e0ffd96215ca9faa93cd3486e4ee8d83c0f052"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781881654"
 
 [tools.velero."platforms.macos-x64"]
 checksum = "sha256:83071b950b1814f35fd502ecdff0805bdbb1e0246849684c2e2bea911869987d"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-darwin-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781881048"
 
 [tools.velero."platforms.windows-x64"]
 checksum = "sha256:998a41ea4bd3b731e919e21d20752c3d3549e1cd345e2164a5338aeac598485e"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-windows-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781889771"
 
