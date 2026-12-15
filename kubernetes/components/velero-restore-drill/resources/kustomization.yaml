@@ -9,4 +9,4 @@ resources:
 
 images:
   - name: alpine/k8s
-    newTag: "1.37.3@sha256:9395d154a03d7d610c81bb2e57ada36077ef303f0b32e004eb8ef71a237ac6dc"
+    newTag: "1.37.4@sha256:38d190f62e864232097cd97bdd0f12019c78960064c862d1da5b57477d1b55d8"
