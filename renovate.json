@@ -8,6 +8,16 @@
   "argocd": {
     "managerFilePatterns": ["/^kubernetes/.+\\.ya?ml$/"]
   },
+  "customManagers": [
+    {
+      "description": "Gateway API CRDs are pulled by release URL in two kustomizations (ArgoCD + bootstrap). Traefik pins a minimum CRD version, so keep them tracked.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^kubernetes/(base/infra|bootstrap)/gateway-api-crds/kustomization\\.yaml$/"],
+      "matchStrings": ["kubernetes-sigs/gateway-api/releases/download/(?<currentValue>v[0-9.]+)/"],
+      "depNameTemplate": "kubernetes-sigs/gateway-api",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
   "packageRules": [
     {
       "description": "Infra charts. Includes the bootstrap helmfile so its chart versions bump in the SAME PR as the adopting Application's targetRevision — a lone-side bump fails `opsctl verify-adoption` in CI.",
