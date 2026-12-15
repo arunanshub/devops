@@ -1,5 +1,4 @@
-# Stable random secret — Terraform stores this in state and never regenerates it
-# unless the resource is explicitly destroyed. Do not add keepers.
+# Lives in state. Do not add keepers: a new secret breaks the tunnel.
 resource "random_bytes" "tunnel_secret" {
   length = 32
 }
@@ -11,9 +10,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared" "main" {
   tunnel_secret = random_bytes.tunnel_secret.base64
 }
 
-# Single wildcard rule routes all *.arunanshu.dev to Traefik.
-# Traefik decides the final destination via HTTPRoutes — no Terraform change needed
-# when adding new services. The catch-all at the end is required by cloudflared.
+# Everything goes to Traefik; HTTPRoutes do the routing.
 resource "cloudflare_zero_trust_tunnel_cloudflared_config" "main" {
   account_id = var.cloudflare_account_id
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.main.id
@@ -37,8 +34,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "main" {
   }
 }
 
-# Single wildcard CNAME — proxied=true is mandatory. Without it, traffic bypasses
-# Cloudflare Access entirely and hits the tunnel with no authentication layer.
+# proxied=true is mandatory: without it, traffic skips Access.
 resource "cloudflare_dns_record" "apex" {
   zone_id = var.cloudflare_zone_id
   name    = "@"
@@ -59,8 +55,7 @@ resource "cloudflare_dns_record" "wildcard" {
   ttl     = 1
 }
 
-# Retrieve the tunnel token — used to authenticate cloudflared with Cloudflare's edge.
-# Output via `just seal-tunnel-token` to produce the SealedSecret.
+# cloudflared credential. Seal with `just seal-tunnel-token`.
 data "cloudflare_zero_trust_tunnel_cloudflared_token" "main" {
   account_id = var.cloudflare_account_id
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.main.id

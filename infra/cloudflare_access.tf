@@ -1,7 +1,4 @@
-# Public bypass for the blog's www subdomain — no auth required.
-# The wildcard *.arunanshu.dev policy below would otherwise gate www.arunanshu.dev
-# with email OTP since wildcard Access apps match all subdomains.
-# Cloudflare evaluates the most specific hostname first, so this bypass wins.
+# Public bypass. The most specific hostname wins over the wildcard app below.
 resource "cloudflare_zero_trust_access_application" "www_bypass" {
   account_id       = var.cloudflare_account_id
   name             = "www.arunanshu.dev — public bypass"
@@ -19,8 +16,7 @@ resource "cloudflare_zero_trust_access_application" "www_bypass" {
   ]
 }
 
-# Public bypass for Libby's birthday page — the wildcard OTP policy below must
-# not gate it. Most specific hostname wins, same as the www bypass above.
+# Public bypass, same as www.
 resource "cloudflare_zero_trust_access_application" "libby_hbd_2026_bypass" {
   account_id       = var.cloudflare_account_id
   name             = "libby-hbd-2026.arunanshu.dev — public bypass"
@@ -38,10 +34,8 @@ resource "cloudflare_zero_trust_access_application" "libby_hbd_2026_bypass" {
   ]
 }
 
-# Cloudflare Access — single wildcard app gates all *.arunanshu.dev traffic.
-# New services only need an HTTPRoute; no Terraform change required unless
-# per-app access control is needed (different users, different session length).
-# Auth: OTP email to owner_email. No IdP configured.
+# Gates every other subdomain with email OTP to owner_email. New services need
+# only an HTTPRoute.
 resource "cloudflare_zero_trust_access_application" "wildcard" {
   account_id            = var.cloudflare_account_id
   name                  = "*.arunanshu.dev"

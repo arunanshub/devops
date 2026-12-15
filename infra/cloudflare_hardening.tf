@@ -1,36 +1,21 @@
 # --------------------------------- Security ---------------------------------
 
-# Bot Fight Mode: challenges cloud-provider bots and headless browsers.
-# AI bots (GPTBot, ClaudeBot, etc.) are allowed at the edge — they're polite
-# crawlers and CF serves them cached content, so the origin sees negligible load.
-# Requires "Bot Management" permission on the API token.
-#
-# The two AI settings have two different jobs:
-#   - is_robots_txt_managed states a preference. It asks known AI trainers to
-#     stay away. Compliance is voluntary.
-#   - ai_bots_protection enforces the preference. The edge serves AI bots from
-#     the cache. The origin cost is near zero.
+# Bot Fight Mode off: on Free it cannot be scoped or skipped, may challenge
+# API traffic (server actions, /rpc/) and injects a JS script into every page.
+# https://developers.cloudflare.com/bots/get-started/bot-fight-mode/
+# The provider sends a full PUT: declare every field, or a dashboard toggle
+# reverts on the next apply. Token needs "Bot Management" permission.
 resource "cloudflare_bot_management" "main" {
   zone_id            = var.cloudflare_zone_id
-  fight_mode         = true
-  enable_js          = true
+  fight_mode         = false
+  enable_js          = false
   ai_bots_protection = "only_on_ad_pages"
 
-  # Managed robots.txt. Cloudflare generates a block of Content-Signal
-  # directives (search=yes, ai-train=no, use=reference). The block also holds a
-  # Disallow rule for each known AI crawler. Cloudflare prepends the block to
-  # the robots.txt that Next.js serves.
-  #
-  # Keep this field declared. The provider sends a full PUT. A dashboard toggle
-  # with no matching line here plans back to false on the next apply.
-  #
-  # cf_robots_variant stays unset. That setting applies only when this one is
-  # false.
+  # Prepends Content-Signal and AI-crawler Disallow lines to Next.js robots.txt.
   is_robots_txt_managed = true
 }
 
-# HSTS: browsers cache "HTTPS only" for 1 year zone-wide; nosniff adds
-# X-Content-Type-Options. No preload — preloading is hard to undo.
+# HSTS for 1 year, zone-wide. No preload: it is hard to undo.
 resource "cloudflare_zone_setting" "hsts" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "security_header"
@@ -51,19 +36,38 @@ resource "cloudflare_zone_setting" "min_tls_version" {
   value      = "1.2"
 }
 
-# tls_1_3 is intentionally omitted — enabling zero_rtt (above) sets the internal
-# value to "zrt" (TLS1.3 + 0-RTT), which conflicts with value="on" every plan.
-# 0-RTT requires TLS 1.3, so zero_rtt=on already implies TLS 1.3 is active.
+# tls_1_3 is not declared: 0-RTT sets it to "zrt", so value="on" would drift.
 
-# Redirect bare http:// requests to https:// at the edge.
 resource "cloudflare_zone_setting" "always_use_https" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "always_use_https"
   value      = "on"
 }
 
-# Add best-practice response headers (X-Frame-Options, X-XSS-Protection,
-# X-Content-Type-Options, Referrer-Policy) and strip X-Powered-By.
+# Settings below were dashboard defaults; declared so they cannot drift.
+
+# Matches the live mode; origins are reached through the tunnel.
+resource "cloudflare_zone_setting" "ssl" {
+  zone_id    = var.cloudflare_zone_id
+  setting_id = "ssl"
+  value      = "full"
+}
+
+# Challenges clients with a missing or abusive User-Agent.
+resource "cloudflare_zone_setting" "browser_check" {
+  zone_id    = var.cloudflare_zone_id
+  setting_id = "browser_check"
+  value      = "on"
+}
+
+# Off: it rewrites HTML and injects a decode script, which can break hydration.
+resource "cloudflare_zone_setting" "email_obfuscation" {
+  zone_id    = var.cloudflare_zone_id
+  setting_id = "email_obfuscation"
+  value      = "off"
+}
+
+# Adds standard security response headers and strips X-Powered-By.
 resource "cloudflare_managed_transforms" "main" {
   zone_id = var.cloudflare_zone_id
 
@@ -76,55 +80,48 @@ resource "cloudflare_managed_transforms" "main" {
 
 # -------------------------------- Performance --------------------------------
 
-# Brotli: CF re-compresses origin responses with brotli for supporting browsers,
-# gzip for others. Origin (Next.js) has compress:false so CF owns this entirely.
+# 0 = respect origin Cache-Control. The default (4h) adds max-age to responses
+# with none, e.g. /api, /rpc and RSC, which fall outside the cache rule.
+# https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/
+resource "cloudflare_zone_setting" "browser_cache_ttl" {
+  zone_id    = var.cloudflare_zone_id
+  setting_id = "browser_cache_ttl"
+  value      = 0
+}
+
 resource "cloudflare_zone_setting" "brotli" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "brotli"
   value      = "on"
 }
 
-# Advertise Cloudflare edge IPv6 addresses for all proxied hostnames. The
-# cloudflared origin path is independent and does not need inbound IPv6.
 resource "cloudflare_zone_setting" "ipv6" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "ipv6"
   value      = "on"
 }
 
-# 0-RTT Connection Resumption: lets returning clients send their first request
-# inside the opening TLS1.3/QUIC handshake packet, saving ~1 RTT (~80ms from .in)
-# on every resumed connection. Free, all plans. Safe: Cloudflare restricts 0-RTT
-# early data to idempotent GETs (early data is replayable), which is what Grafana's
-# read path is. Zone-wide (affects all *.arunanshu.dev), not Grafana-specific.
+# Saves ~1 RTT on resumed connections. Cloudflare allows early data only for
+# idempotent GETs, because early data can be replayed.
 resource "cloudflare_zone_setting" "zero_rtt" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "0rtt"
   value      = "on"
 }
 
-# HTTP/3 (QUIC): browsers use QUIC transport by default when HTTP/3 is advertised,
-# eliminating head-of-line blocking. Complements 0-RTT above.
 resource "cloudflare_zone_setting" "http3" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "http3"
   value      = "on"
 }
 
-# 103 Early Hints: Cloudflare sends preload/preconnect hints to browsers while
-# the origin is still generating the response, letting sub-resources start
-# fetching sooner. Particularly helpful for the blog and Grafana initial load.
 resource "cloudflare_zone_setting" "early_hints" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "early_hints"
   value      = "on"
 }
 
-# Speed Brain: Cloudflare adds Speculation-Rules headers and prefetches the
-# likely next navigation before the user clicks. Chromium-only. It prefetches
-# cache-eligible HTML pages only, and it never touches routes behind Workers.
-# Default-on for Free zones only; declaring it here keeps paid plans covered
-# and prevents a dashboard toggle from drifting.
+# Speculation-Rules prefetch of the likely next page (Chromium, cacheable HTML only).
 # https://developers.cloudflare.com/speed/optimization/content/speed-brain/
 resource "cloudflare_zone_setting" "speed_brain" {
   zone_id    = var.cloudflare_zone_id

@@ -1,13 +1,7 @@
-# Cloudflare account API tokens used by in-cluster Jobs (least privilege).
-# Keep this file separate from zone Cache Rules / DNS / tunnel config so token
-# lifecycle is obvious and does not mix with edge policy HCL.
-#
-# Parent TF_VAR_cloudflare_api_token must allow Account API Tokens:Edit.
-# After apply: `just seal-cache-purge arunanshu-dev cache_purge_token` seals the sensitive output for Argo.
+# Least-privilege tokens for in-cluster Jobs. The parent token needs
+# Account API Tokens:Edit. Seal after apply: `just seal-cache-purge arunanshu-dev cache_purge_token`.
 
-# Zone → Cache Purge only, scoped to arunanshu.dev. Consumed by the
-# arunanshu-dev PostSync Job (kubernetes/.../purge-cache-job.yaml).
-# Permission group id is Cloudflare's stable "Cache Purge" group.
+# Cache Purge on arunanshu.dev, for the arunanshu-dev PostSync Job.
 resource "cloudflare_account_token" "cache_purge" {
   account_id = var.cloudflare_account_id
   name       = "arunanshu-dev-cache-purge"
@@ -23,8 +17,7 @@ resource "cloudflare_account_token" "cache_purge" {
   }]
 }
 
-# Zone → Cache Purge, consumed by the libby-hbd-2026 PostSync Job. Separate from
-# the blog's token only so the two rotate independently; no sub-zone scope exists.
+# Same scope, separate token so the two rotate independently.
 resource "cloudflare_account_token" "libby_hbd_2026_cache_purge" {
   account_id = var.cloudflare_account_id
   name       = "libby-hbd-2026-cache-purge"
