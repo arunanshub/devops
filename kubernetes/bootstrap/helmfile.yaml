@@ -43,7 +43,7 @@ releases:
     chart: argo/argo-cd
     needs:
       - kube-system/hccm
-    version: 10.20.10
+    version: 10.20.11
     namespace: argocd
     cleanupOnFail: true
     createNamespace: true
