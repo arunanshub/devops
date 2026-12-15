@@ -186,7 +186,7 @@ check-no-shell:
 # Go tests never read kubernetes/ YAML (invariants belong in the policy layer)
 [group('check')]
 check-no-manifest-tests:
-    ! git grep -l 'kubernetes/' -- '*_test.go'
+    ! git --no-pager grep -l 'kubernetes/' -- '*_test.go'
 
 # GitHub Actions workflows pass zizmor at its strictest persona (online audits need GH_TOKEN)
 [group('check')]

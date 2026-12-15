@@ -136,43 +136,36 @@ specifiers = ["latest"]
 
 [tools.cilium-cli."platforms.linux-arm64"]
 checksum = "sha256:fa1bd66b407ec205e88746fc0b17590a247f255bf71bb9dfb0008b14d158f68d"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456165"
 
 [tools.cilium-cli."platforms.linux-arm64-musl"]
 checksum = "sha256:fa1bd66b407ec205e88746fc0b17590a247f255bf71bb9dfb0008b14d158f68d"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456165"
 
 [tools.cilium-cli."platforms.linux-x64"]
 checksum = "sha256:b987ad0d195310d3fc96553aa7bcd41d1e97b64713ecdfee3eb48dd27e1ec7d7"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456158"
 
 [tools.cilium-cli."platforms.linux-x64-musl"]
 checksum = "sha256:b987ad0d195310d3fc96553aa7bcd41d1e97b64713ecdfee3eb48dd27e1ec7d7"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456158"
 
 [tools.cilium-cli."platforms.macos-arm64"]
 checksum = "sha256:5a53acbe09f1515f52b7e625517872dd0d0e02e2f6082c919527cc507b110a15"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456160"
 
 [tools.cilium-cli."platforms.macos-x64"]
 checksum = "sha256:6141f85d8ddb9c2b26fb0ab7eb2ed7a5d0e9efe1fe59006419f30d8c2434b60c"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-darwin-amd64.tar.gz"
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456157"
 
 [tools.cilium-cli."platforms.windows-x64"]
 checksum = "sha256:3fe0df6fbf6471b958863106e23e46cc6339c86b74bf28b805e8a4113f7a2cde"
-checksum_source = "mise-versions"
 url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-windows-amd64.zip"
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456161"
 
@@ -227,41 +220,34 @@ provenance = "github-attestations"
 version = "0.2.18"
 backend = "github:dag-andersen/argocd-diff-preview"
 specifiers = ["v0.2.18"]
-unsupported_platforms = ["windows-x64"]
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-arm64"]
 checksum = "sha256:55d13a3bcae015105d8c2c998eb009f8a569f1d03c9939763fcc2f842e2c14de"
-checksum_source = "mise-versions"
 url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.18/argocd-diff-preview-Linux-aarch64.tar.gz"
 url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/780283540"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-arm64-musl"]
 checksum = "sha256:55d13a3bcae015105d8c2c998eb009f8a569f1d03c9939763fcc2f842e2c14de"
-checksum_source = "mise-versions"
 url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.18/argocd-diff-preview-Linux-aarch64.tar.gz"
 url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/780283540"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-x64"]
 checksum = "sha256:6b7427af5be0763777bdbc5dbe5d3aa030b69669a3476db7c89242dd974fc8f5"
-checksum_source = "mise-versions"
 url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.18/argocd-diff-preview-Linux-x86_64.tar.gz"
 url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/780281983"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-x64-musl"]
 checksum = "sha256:6b7427af5be0763777bdbc5dbe5d3aa030b69669a3476db7c89242dd974fc8f5"
-checksum_source = "mise-versions"
 url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.18/argocd-diff-preview-Linux-x86_64.tar.gz"
 url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/780281983"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.macos-arm64"]
 checksum = "sha256:821f4be30d30040bd851627e0838acf67479a173a63a9d3418a43e1b92c094eb"
-checksum_source = "mise-versions"
 url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.18/argocd-diff-preview-Darwin-aarch64.tar.gz"
 url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/780282429"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.macos-x64"]
 checksum = "sha256:c4a317aafe51841d399c3deed3d89973214f33118c745cb0a0e42a7ba555cede"
-checksum_source = "mise-versions"
 url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.18/argocd-diff-preview-Darwin-x86_64.tar.gz"
 url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/780284063"
 
@@ -825,43 +811,36 @@ specifiers = ["latest"]
 
 [tools.opentofu."platforms.linux-arm64"]
 checksum = "sha256:9dcdabf93c5209feaa35a7bb6d41f4d71b0880c4c4dfaf275d612f5b6facc28a"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/784195569"
 
 [tools.opentofu."platforms.linux-arm64-musl"]
 checksum = "sha256:9dcdabf93c5209feaa35a7bb6d41f4d71b0880c4c4dfaf275d612f5b6facc28a"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/784195569"
 
 [tools.opentofu."platforms.linux-x64"]
 checksum = "sha256:f606b6117ee03177374806d56d580bde7b512aff69f86d2b9f3148dced4ca375"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/784195222"
 
 [tools.opentofu."platforms.linux-x64-musl"]
 checksum = "sha256:f606b6117ee03177374806d56d580bde7b512aff69f86d2b9f3148dced4ca375"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/784195222"
 
 [tools.opentofu."platforms.macos-arm64"]
 checksum = "sha256:72d39c8492f04bb0fb1642615ad29fdfe35e6a344bd2ad425c5bc8559e7e2b61"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/784193904"
 
 [tools.opentofu."platforms.macos-x64"]
 checksum = "sha256:996b3a4ea0c531e4bfc6cf7d4a819417ac119b88646dbf2a855ca8e2518b575f"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_darwin_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/784193908"
 
 [tools.opentofu."platforms.windows-x64"]
 checksum = "sha256:943f81ab34ccf0245dc3fbf52eebbacd7fed7fec0ce5078376ffe4ec21d57f6c"
-checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_windows_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/784196040"
 
@@ -1086,43 +1065,36 @@ specifiers = ["1.18.4"]
 
 [tools.velero."platforms.linux-arm64"]
 checksum = "sha256:c323275f9853493ad302ce1697c3bf98e9ad062397941136aaa809c516d673cc"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594659961"
 
 [tools.velero."platforms.linux-arm64-musl"]
 checksum = "sha256:c323275f9853493ad302ce1697c3bf98e9ad062397941136aaa809c516d673cc"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594659961"
 
 [tools.velero."platforms.linux-x64"]
 checksum = "sha256:e520c17d8997e1c9d0a28ae013592e4473ca3bd82cb3acd132e51286263f74bf"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594671792"
 
 [tools.velero."platforms.linux-x64-musl"]
 checksum = "sha256:e520c17d8997e1c9d0a28ae013592e4473ca3bd82cb3acd132e51286263f74bf"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594671792"
 
 [tools.velero."platforms.macos-arm64"]
 checksum = "sha256:e51ce875fb3e47996b0b425edefff72f4106ad891b4e6577c21bda20c41f27c3"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594668299"
 
 [tools.velero."platforms.macos-x64"]
 checksum = "sha256:b9e13510a2d55f80bd8ec0775cbcb0959214210688e6958b6c09da0d961c7d6a"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-darwin-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594663669"
 
 [tools.velero."platforms.windows-x64"]
 checksum = "sha256:13a06e9b4772e2a3d7ba75df5f7190a9021c46d48d7ba057cf8df9db3bfad73f"
-checksum_source = "mise-versions"
 url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-windows-amd64.tar.gz"
 url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594663915"
 
