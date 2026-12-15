@@ -252,44 +252,51 @@ url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.
 url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/780284063"
 
 [[tools."github:robusta-dev/krr"]]
-version = "1.30.0"
+version = "1.31.3"
 backend = "github:robusta-dev/krr"
 specifiers = ["latest"]
 
 [tools."github:robusta-dev/krr"."platforms.linux-arm64"]
-checksum = "sha256:440808a7c513bccbd03429eb3d24d51c6a2a066ed7b3fdcd6438fd7d8c521429"
-url = "https://github.com/robusta-dev/krr/releases/download/v1.30.0/krr-ubuntu-latest-v1.30.0.zip"
-url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/527315410"
+checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
+checksum_source = "mise-versions"
+url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
+url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.linux-arm64-musl"]
-checksum = "sha256:440808a7c513bccbd03429eb3d24d51c6a2a066ed7b3fdcd6438fd7d8c521429"
-url = "https://github.com/robusta-dev/krr/releases/download/v1.30.0/krr-ubuntu-latest-v1.30.0.zip"
-url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/527315410"
+checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
+checksum_source = "mise-versions"
+url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
+url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.linux-x64"]
-checksum = "sha256:440808a7c513bccbd03429eb3d24d51c6a2a066ed7b3fdcd6438fd7d8c521429"
-url = "https://github.com/robusta-dev/krr/releases/download/v1.30.0/krr-ubuntu-latest-v1.30.0.zip"
-url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/527315410"
+checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
+checksum_source = "mise-versions"
+url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
+url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.linux-x64-musl"]
-checksum = "sha256:440808a7c513bccbd03429eb3d24d51c6a2a066ed7b3fdcd6438fd7d8c521429"
-url = "https://github.com/robusta-dev/krr/releases/download/v1.30.0/krr-ubuntu-latest-v1.30.0.zip"
-url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/527315410"
+checksum = "sha256:11e22ffd93aa53d3816a636ba61a42121108a48e7f4cc183779cf742a8c2033a"
+checksum_source = "mise-versions"
+url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-ubuntu-latest-v1.31.3.zip"
+url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710194733"
 
 [tools."github:robusta-dev/krr"."platforms.macos-arm64"]
-checksum = "sha256:ac5e2e54ab41fd3ba4f057005e177ea493b58733122f75d57d47f896a591385c"
-url = "https://github.com/robusta-dev/krr/releases/download/v1.30.0/krr-macos-latest-v1.30.0.zip"
-url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/527314833"
+checksum = "sha256:b6467ba3cbb99af5c1c6ea060025e902e89803419a75f211b6f0dfaa72f337ba"
+checksum_source = "mise-versions"
+url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-macos-15-intel-v1.31.3.zip"
+url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710204575"
 
 [tools."github:robusta-dev/krr"."platforms.macos-x64"]
-checksum = "sha256:ac5e2e54ab41fd3ba4f057005e177ea493b58733122f75d57d47f896a591385c"
-url = "https://github.com/robusta-dev/krr/releases/download/v1.30.0/krr-macos-latest-v1.30.0.zip"
-url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/527314833"
+checksum = "sha256:b6467ba3cbb99af5c1c6ea060025e902e89803419a75f211b6f0dfaa72f337ba"
+checksum_source = "mise-versions"
+url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-macos-15-intel-v1.31.3.zip"
+url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710204575"
 
 [tools."github:robusta-dev/krr"."platforms.windows-x64"]
-checksum = "sha256:bc888b2f781e351234cf2040b5405346fc68eba630c760a39aa5a95c4ba338fa"
-url = "https://github.com/robusta-dev/krr/releases/download/v1.30.0/krr-windows-latest-v1.30.0.zip"
-url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/527316302"
+checksum = "sha256:62d88ed63ee0286a13b220f2921cdb3ea20443f1860a38a57536255e8b0e5bf4"
+checksum_source = "mise-versions"
+url = "https://github.com/robusta-dev/krr/releases/download/v1.31.3/krr-windows-latest-v1.31.3.zip"
+url_api = "https://api.github.com/repos/robusta-dev/krr/releases/assets/710197500"
 
 [[tools.gitleaks]]
 version = "8.30.1"
