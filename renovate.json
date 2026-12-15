@@ -35,9 +35,45 @@
       "groupName": "monitoring"
     },
     {
+      "description": "Tooling groups automerge minor too, so one PR per group instead of a patch PR and a minor PR.",
+      "matchManagers": ["gomod", "mise", "github-actions", "pep621", "ansible-galaxy"],
+      "separateMinorPatch": false
+    },
+    {
       "matchManagers": ["gomod"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "go deps"
+    },
+    {
+      "matchManagers": ["mise"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "mise tools"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "github actions"
+    },
+    {
+      "matchManagers": ["pep621"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "python deps"
+    },
+    {
+      "matchManagers": ["ansible-galaxy"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "ansible collections"
+    },
+    {
+      "matchManagers": ["terraform"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "opentofu providers"
+    },
+    {
+      "description": "Third-party images run by in-cluster Jobs and CronJobs.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "container images"
     },
     {
       "description": "Registries other than Docker Hub (ghcr, quay, registry.k8s.io) publish no release timestamps; without this their updates wait forever.",
@@ -46,7 +82,7 @@
     },
     {
       "description": "Dev tooling and Go: automerge minor, patch, and lock file bumps of `latest` mise tools. Majors stay manual.",
-      "matchManagers": ["gomod", "mise", "github-actions", "pep621"],
+      "matchManagers": ["gomod", "mise", "github-actions", "pep621", "ansible-galaxy"],
       "matchUpdateTypes": ["minor", "patch", "lockfileUpdate"],
       "automerge": true
     },
@@ -63,10 +99,12 @@
     },
     {
       "matchPackageNames": ["kubeseal"],
+      "groupName": null,
       "automerge": false
     },
     {
-      "description": "Own GHCR images use YYYYMMDDHHMMSS-sha tags. No cooldown, automerge.",
+      "description": "Own GHCR images use YYYYMMDDHHMMSS-sha tags. One PR per image, no cooldown, automerge.",
+      "groupName": null,
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/arunanshub/**"],
       "versioning": "regex:^(?<major>\\d{4})(?<minor>\\d{4})(?<patch>\\d{6})-(?<build>[a-f0-9]+)$",
