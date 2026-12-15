@@ -463,6 +463,9 @@ kubeApiServer:
           tlsConfig:
             caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
             serverName: kubernetes
+          # k3s serves every embedded component here; cp-1 crossed vmagent's 16 MiB default
+          # on 2026-12-15 (KubeAPIInstanceUnreachable). The limit applies before the drops below.
+          max_scrape_size: 64MiB
           metricRelabelConfigs:
             # Thin intermediate le buckets from the 4 main request-duration histograms.
             - action: drop
@@ -480,6 +483,8 @@ kubeApiServer:
 kubelet:
   vmScrape:
     spec:
+      # Same 16 MiB overflow as kubeApiServer: the size check runs before the drops below.
+      max_scrape_size: 64MiB
       metricRelabelConfigs:
         - action: labeldrop
           regex: (uid)
