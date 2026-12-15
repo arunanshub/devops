@@ -2,12 +2,12 @@ version: 1.8.3
 dependencies:
   - name: argo-cd
     repository: https://argoproj.github.io/argo-helm
-    version: 10.17.1
+    version: 10.17.2
   - name: cilium
     repository: https://helm.cilium.io/
-    version: 1.20.3
+    version: 1.20.5
   - name: hcloud-cloud-controller-manager
     repository: https://charts.hetzner.cloud
-    version: 1.39.0
-digest: sha256:90cb44f653e33c38723786a09f57d1a0556c0e8f9e6e797225edb10ca0081e3e
-generated: "2026-11-10T18:13:48.182397144+05:30"
+    version: 1.39.3
+digest: sha256:3a7c9c4c1f35d8ffc8eed04c5b884747391757b3d728f08601d7e7e1e948eb96
+generated: "2026-12-15T07:25:21.79173796Z"
