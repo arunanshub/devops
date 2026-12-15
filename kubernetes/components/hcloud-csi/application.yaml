@@ -13,7 +13,7 @@ spec:
   sources:
     - repoURL: https://charts.hetzner.cloud
       chart: hcloud-csi
-      targetRevision: 2.24.0
+      targetRevision: 2.24.3
       helm:
         releaseName: hcloud-csi
         valueFiles:
