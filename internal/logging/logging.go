@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 )
 
 // Setup installs a charmbracelet-backed logger as the slog default at the

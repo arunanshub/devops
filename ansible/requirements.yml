@@ -2,4 +2,4 @@ collections:
   - name: hetzner.hcloud
     version: "7.3.0"
   - name: kubernetes.core
-    version: "6.6.1"
+    version: "7.0.0"
