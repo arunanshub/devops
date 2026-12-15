@@ -35,6 +35,11 @@
       "groupName": "monitoring"
     },
     {
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "go deps"
+    },
+    {
       "description": "Registries other than Docker Hub (ghcr, quay, registry.k8s.io) publish no release timestamps; without this their updates wait forever.",
       "matchDatasources": ["docker"],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
