@@ -442,12 +442,11 @@ prometheus-node-exporter:
       memory: 32Mi
     limits:
       memory: 128Mi
-  # extraArgs REPLACES the chart default list, so the chart's filesystem excludes are
-  # repeated here alongside the netstat regex (extended with Ip_FragFails/Ip_ReasmFails —
-  # direct MTU-misconfiguration indicators in the VXLAN+WireGuard overlay stack).
+  # Chart 6.x keeps its filesystem excludes in `defaultArgs` and appends `extraArgs`
+  # after them; repeating a default here makes node-exporter refuse to start ("flag
+  # cannot be repeated"). Only the netstat regex is ours (extended with Ip_FragFails/
+  # Ip_ReasmFails — direct MTU-misconfiguration indicators in the VXLAN+WireGuard overlay).
   extraArgs:
-    - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
-    - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|erofs|sysfs|tracefs)$
     - >-
       --collector.netstat.fields=^(.*_(InErrors|InErrs)|Ip_Forwarding|Ip_FragFails|Ip_ReasmFails|Ip(6|Ext)_(InOctets|OutOctets)|Icmp6?_(InMsgs|OutMsgs)|TcpExt_(Listen.*|Syncookies.*|TCPSynRetrans|TCPTimeouts|TCPOFOQueue|TCPRcvQDrop)|Tcp_(ActiveOpens|InSegs|OutSegs|OutRsts|PassiveOpens|RetransSegs|CurrEstab)|Udp6?_(InDatagrams|OutDatagrams|NoPorts|RcvbufErrors|SndbufErrors))$
 
