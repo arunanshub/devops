@@ -1059,44 +1059,51 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513940"
 provenance = "github-attestations"
 
 [[tools.velero]]
-version = "1.18.4"
+version = "1.18.5"
 backend = "aqua:velero-io/velero"
-specifiers = ["1.18.4"]
+specifiers = ["1.18.5"]
 
 [tools.velero."platforms.linux-arm64"]
-checksum = "sha256:c323275f9853493ad302ce1697c3bf98e9ad062397941136aaa809c516d673cc"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594659961"
+checksum = "sha256:e8bb50144df7c691f392d9cd843834284a90ace1693edbc095ed030adb3167f2"
+checksum_source = "mise-versions"
+url = "https://github.com/velero-io/velero/releases/download/v1.18.5/velero-v1.18.5-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/811421210"
 
 [tools.velero."platforms.linux-arm64-musl"]
-checksum = "sha256:c323275f9853493ad302ce1697c3bf98e9ad062397941136aaa809c516d673cc"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594659961"
+checksum = "sha256:e8bb50144df7c691f392d9cd843834284a90ace1693edbc095ed030adb3167f2"
+checksum_source = "mise-versions"
+url = "https://github.com/velero-io/velero/releases/download/v1.18.5/velero-v1.18.5-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/811421210"
 
 [tools.velero."platforms.linux-x64"]
-checksum = "sha256:e520c17d8997e1c9d0a28ae013592e4473ca3bd82cb3acd132e51286263f74bf"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594671792"
+checksum = "sha256:13b2a93232378b829d44637bd08b4d9b844fb9148f9d8adce73088e214d3dcc3"
+checksum_source = "mise-versions"
+url = "https://github.com/velero-io/velero/releases/download/v1.18.5/velero-v1.18.5-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/811404666"
 
 [tools.velero."platforms.linux-x64-musl"]
-checksum = "sha256:e520c17d8997e1c9d0a28ae013592e4473ca3bd82cb3acd132e51286263f74bf"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594671792"
+checksum = "sha256:13b2a93232378b829d44637bd08b4d9b844fb9148f9d8adce73088e214d3dcc3"
+checksum_source = "mise-versions"
+url = "https://github.com/velero-io/velero/releases/download/v1.18.5/velero-v1.18.5-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/811404666"
 
 [tools.velero."platforms.macos-arm64"]
-checksum = "sha256:e51ce875fb3e47996b0b425edefff72f4106ad891b4e6577c21bda20c41f27c3"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594668299"
+checksum = "sha256:da7b20079e9b58d77f21738d0d0f078c786810f7ca6d18497ff91f93a16ede2c"
+checksum_source = "mise-versions"
+url = "https://github.com/velero-io/velero/releases/download/v1.18.5/velero-v1.18.5-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/811398953"
 
 [tools.velero."platforms.macos-x64"]
-checksum = "sha256:b9e13510a2d55f80bd8ec0775cbcb0959214210688e6958b6c09da0d961c7d6a"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594663669"
+checksum = "sha256:01636a83d987010e1b5afd51a498ae297c3b751b773a46063ebf1cf2829bb677"
+checksum_source = "mise-versions"
+url = "https://github.com/velero-io/velero/releases/download/v1.18.5/velero-v1.18.5-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/811398967"
 
 [tools.velero."platforms.windows-x64"]
-checksum = "sha256:13a06e9b4772e2a3d7ba75df5f7190a9021c46d48d7ba057cf8df9db3bfad73f"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594663915"
+checksum = "sha256:d2839e518d49947c9ac6f1ff5cf1cf6a3ed755c99c3ce42d736ad87d5d427b9f"
+checksum_source = "mise-versions"
+url = "https://github.com/velero-io/velero/releases/download/v1.18.5/velero-v1.18.5-windows-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/811405038"
 
 [[tools.yamlfmt]]
 version = "0.21.0"
