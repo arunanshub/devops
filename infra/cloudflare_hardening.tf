@@ -102,11 +102,12 @@ resource "cloudflare_zone_setting" "ipv6" {
 }
 
 # Saves ~1 RTT on resumed connections. Cloudflare allows early data only for
-# idempotent GETs, because early data can be replayed.
+# idempotent GETs, because early data can be replayed. Lets an attacker
+# replay requests, so it adds risk.
 resource "cloudflare_zone_setting" "zero_rtt" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "0rtt"
-  value      = "on"
+  value      = "off"
 }
 
 resource "cloudflare_zone_setting" "http3" {
