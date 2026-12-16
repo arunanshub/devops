@@ -27,7 +27,7 @@ just = "1.59.0"
 # Policy layer: conftest runs policy/ on manifests rendered by argocd-diff-preview (in k3d).
 conftest = "0.71.1"
 regal = "0.43.0"
-"github:dag-andersen/argocd-diff-preview" = "v0.2.19"
+"github:dag-andersen/argocd-diff-preview" = "v0.2.20"
 k3d = "5.9.0"
 yq = "4.55.1"
 yamlfmt = "latest"

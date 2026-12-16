@@ -217,39 +217,46 @@ url_api = "https://api.github.com/repos/open-policy-agent/conftest/releases/asse
 provenance = "github-attestations"
 
 [[tools."github:dag-andersen/argocd-diff-preview"]]
-version = "0.2.19"
+version = "0.2.20"
 backend = "github:dag-andersen/argocd-diff-preview"
-specifiers = ["v0.2.19"]
+specifiers = ["v0.2.20"]
+unsupported_platforms = ["windows-x64"]
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-arm64"]
-checksum = "sha256:4771b2c1ea1b453bed6b40dfbef21fe302ca167411f08c3374b3786c87bf01be"
-url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.19/argocd-diff-preview-Linux-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/873937366"
+checksum = "sha256:a9cf4a2f4044c29f3bed7a18cb5f95c07a59e4356248fa4f9a38a81524a6c026"
+checksum_source = "mise-versions"
+url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.20/argocd-diff-preview-Linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/879609747"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-arm64-musl"]
-checksum = "sha256:4771b2c1ea1b453bed6b40dfbef21fe302ca167411f08c3374b3786c87bf01be"
-url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.19/argocd-diff-preview-Linux-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/873937366"
+checksum = "sha256:a9cf4a2f4044c29f3bed7a18cb5f95c07a59e4356248fa4f9a38a81524a6c026"
+checksum_source = "mise-versions"
+url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.20/argocd-diff-preview-Linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/879609747"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-x64"]
-checksum = "sha256:92d79ca2086fff56ce44eef864d64a6328ef2fe5e031a20133efe91db166ed19"
-url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.19/argocd-diff-preview-Linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/873937583"
+checksum = "sha256:269cc14ba6811b0a291c7c664b775bda11979554fd3365f352409ef810b5af79"
+checksum_source = "mise-versions"
+url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.20/argocd-diff-preview-Linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/879609140"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.linux-x64-musl"]
-checksum = "sha256:92d79ca2086fff56ce44eef864d64a6328ef2fe5e031a20133efe91db166ed19"
-url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.19/argocd-diff-preview-Linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/873937583"
+checksum = "sha256:269cc14ba6811b0a291c7c664b775bda11979554fd3365f352409ef810b5af79"
+checksum_source = "mise-versions"
+url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.20/argocd-diff-preview-Linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/879609140"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.macos-arm64"]
-checksum = "sha256:9f34878e6054db8d87f9a6f24d0b8851c50eeced66be0da5ae774193134d6f10"
-url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.19/argocd-diff-preview-Darwin-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/873941372"
+checksum = "sha256:5907f59404111bf4e4cdcc72012bd1d72499dd65e34431d1e93a10cd562e0c73"
+checksum_source = "mise-versions"
+url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.20/argocd-diff-preview-Darwin-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/879939224"
 
 [tools."github:dag-andersen/argocd-diff-preview"."platforms.macos-x64"]
-checksum = "sha256:3b3af49f4b9d77fb6f4ac86b8968c26231c6b3534aa6348ab918997423e4bdf2"
-url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.19/argocd-diff-preview-Darwin-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/873939772"
+checksum = "sha256:8b2306b16346db6b3620a0adc04f266a5fd459234e9672c2c0df7d04ee341daf"
+checksum_source = "mise-versions"
+url = "https://github.com/dag-andersen/argocd-diff-preview/releases/download/v0.2.20/argocd-diff-preview-Darwin-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/dag-andersen/argocd-diff-preview/releases/assets/879607023"
 
 [[tools."github:robusta-dev/krr"]]
 version = "1.31.3"
