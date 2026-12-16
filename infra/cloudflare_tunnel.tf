@@ -37,7 +37,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "main" {
 # proxied=true is mandatory: without it, traffic skips Access.
 resource "cloudflare_dns_record" "apex" {
   zone_id = var.cloudflare_zone_id
-  name    = "@"
+  name    = "arunanshu.dev"
   type    = "CNAME"
   content = "${cloudflare_zero_trust_tunnel_cloudflared.main.id}.cfargotunnel.com"
   proxied = true
@@ -47,7 +47,7 @@ resource "cloudflare_dns_record" "apex" {
 
 resource "cloudflare_dns_record" "wildcard" {
   zone_id = var.cloudflare_zone_id
-  name    = "*"
+  name    = "*.arunanshu.dev"
   type    = "CNAME"
   content = "${cloudflare_zero_trust_tunnel_cloudflared.main.id}.cfargotunnel.com"
   proxied = true
