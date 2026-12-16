@@ -59,7 +59,7 @@ Note: `kind: Component` kustomizations must be referenced via `components:` not 
 |---|---|---|
 | `LowNodeUtilization` | `balance` | Primary rebalancer: evicts from overloaded nodes to underloaded ones |
 | `RemoveDuplicates` | `balance` | Ensures no two replicas of the same Deployment land on the same node |
-| `RemovePodsHavingTooManyRestarts` | `deschedule` | Reschedules crash-looping pods (`podRestartThreshold: 10`) off a possibly-bad node |
+| `RemovePodsHavingTooManyRestarts` | `deschedule` | Reschedules crash-looping pods (`podRestartThreshold: 10`, `states: [CrashLoopBackOff]`) off a possibly-bad node |
 | `RemovePodsViolatingNodeAffinity` | `deschedule` | Moves pods whose node no longer satisfies `requiredDuringScheduling` affinity |
 | `RemovePodsViolatingInterPodAntiAffinity` | `deschedule` | Fixes anti-affinity violations left behind after a drain |
 
@@ -68,13 +68,15 @@ These extra `deschedule` plugins are safe: every eviction still passes through `
 **LowNodeUtilization thresholds:**
 
 ```
-thresholds (underutilized):    cpu: 20, memory: 20, pods: 20
-targetThresholds (overloaded): cpu: 50, memory: 50, pods: 50
+thresholds (underutilized):    cpu: 35, memory: 35, pods: 35
+targetThresholds (overloaded): cpu: 70, memory: 70, pods: 70
 ```
 
-The 20–50% gap zone is intentional: nodes in this band are left alone, preventing thrash where a freshly rebalanced node is immediately re-targeted.
+The 35–70% gap zone is intentional: nodes in this band are left alone, preventing thrash where a freshly rebalanced node is immediately re-targeted.
 
 **Metrics source:** `metricsUtilization.source: KubernetesMetrics` — uses actual CPU/memory from metrics-server (already running as `metrics-server` in kube-system) rather than resource requests. Requests lag actual usage because VPA adjusts them on a schedule; actual metrics reflect ground truth.
+
+> **Correction (2026-12-16):** `metricsUtilization` was missing from the deployed values, so the plugin compared pod requests. It is now set, and the thresholds moved from 25/70 to 35/70. Replaying 28 days of estimated node memory, 35/70 qualified only after the four reboot windows, 25/70 never did, and 40/70 also matched normal load.
 
 ### Safety guardrails
 

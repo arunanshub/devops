@@ -1,122 +1,89 @@
-# Run as a continuous, leader-elected Deployment instead of a disruptive CronJob.
-# A single replica is enough on this cluster; leaderElection stays enabled so
-# scaling to 2 later is a no-op. deschedulingInterval governs scan frequency.
 kind: Deployment
 replicas: 1
 leaderElection:
   enabled: true
 
-# Calm cadence. The chart default (5m) is far too aggressive for a homelab and
-# invites thrash; the previous CronJob ran every 6h. 1h converges quickly after
-# a node drain without churning the cluster.
+# The chart default (5m) moves pods too often for a small cluster.
 deschedulingInterval: 1h
 
 resources:
   requests:
     cpu: 100m
     memory: 128Mi
-  # No CPU limit (matches house style across this repo — CPU is compressible and
-  # a limit just invites CFS throttling on scan bursts). Memory limit retained.
-  # cpu: null is required to delete the chart's default 500m limit — Helm
-  # deep-merges maps, so simply omitting the key lets the default reappear.
   limits:
-    cpu: null
+    cpu: null # removes the chart's default limit; omitting the key keeps it
     memory: 256Mi
 
-# Prevents the descheduler from being evicted by its own decisions.
 priorityClassName: system-cluster-critical
 
 cmdOptions:
   v: 3
-  # Pro-tip: uncomment when changing thresholds/protections for the first time.
-  # dry-run: true
+  # dry-run: true  # use when testing policy changes
 
 deschedulerPolicyAPIVersion: "descheduler/v1alpha2"
 
 deschedulerPolicy:
-  # Blast-radius caps per descheduling cycle. Kept from the original config.
+  # Eviction caps per cycle.
   maxNoOfPodsToEvictPerNode: 5
   maxNoOfPodsToEvictTotal: 15
 
-  # Use ground-truth usage from metrics-server (already running in kube-system)
-  # rather than resource requests, which lag because VPA rewrites them on a
-  # schedule.
   metricsProviders:
     - source: KubernetesMetrics
 
   profiles:
     - name: safe-production-profile
+      # Every enabled plugin needs an entry here, even without args;
+      # otherwise the descheduler crash-loops.
       pluginConfig:
         - name: DefaultEvictor
           args:
-            # Only evict a pod if it can actually land on another node.
+            # Evict only if the pod fits on another node.
             nodeFit: true
-
-            # SystemCriticalPods and FailedBarePods stay protected because they
-            # are NOT listed in defaultDisabled below (they are on by default).
-            # DaemonSet and static pods are likewise protected by default.
             podProtections:
+              # Allow moving pods with emptyDir/hostPath; losing that data is fine.
               defaultDisabled:
-                # Lift the local-storage guard: emptyDir/hostPath pods are
-                # "banal" stateless-ish workloads that are safe to rebalance.
-                # (In-flight emptyDir buffers, e.g. vmagent, are lost on move —
-                # acceptable for these.)
                 - "PodsWithLocalStorage"
+              # Moving a single-replica pod with a volume causes downtime.
+              # Revisit if a multi-replica PVC workload is added.
               extraEnabled:
-                # Protect PVC-backed pods. NOTE: in descheduler 0.35 PVC pods
-                # are NOT protected by default, so without this line the
-                # single-replica stateful workloads (vmsingle, grafana, tempo)
-                # on hcloud RWO block storage would be evicted — forcing a CSI
-                # detach/reattach outage. This protects ALL PVC pods; today
-                # every PVC workload is single-replica so that matches intent.
-                # When a multi-replica PVC workload (e.g. HA Postgres) is added
-                # and should be reschedulable, switch to a replica-aware scheme
-                # (drop this and gate eviction on DefaultEvictor minReplicas in
-                # a dedicated profile).
                 - "PodsWithPVC"
 
         - name: "RemovePodsHavingTooManyRestarts"
           args:
             podRestartThreshold: 10
             includingInitContainers: true
+            # Skip healthy pods that only have old restarts.
+            states:
+              - "CrashLoopBackOff"
 
         - name: "RemovePodsViolatingNodeAffinity"
           args:
             nodeAffinityType:
               - "requiredDuringSchedulingIgnoredDuringExecution"
 
-        # v1alpha2 requires a pluginConfig entry for EVERY enabled plugin, even
-        # argless ones. These two take only optional args, so name-only entries
-        # are valid and inherit defaults. Omitting them aborts the whole profile
-        # build ("unable to find <plugin> plugin config") and crash-loops the
-        # pod after it wins the leader lease.
         - name: "RemovePodsViolatingInterPodAntiAffinity"
 
         - name: "RemoveDuplicates"
 
+        # Goal: refill a node left empty by a reboot, and ignore normal skew.
         - name: "LowNodeUtilization"
           args:
-            # Underutilized (target) nodes: a node must be below ALL of these to
-            # receive evicted pods. If no node qualifies, the plugin is a no-op.
+            # Compare real usage; the default is pod requests.
+            metricsUtilization:
+              source: KubernetesMetrics
+            # Move pods to nodes below all of these. Memory decides in practice:
+            # 35% is only seen after a reboot, 40% also matches normal load.
             thresholds:
-              cpu: 25
-              memory: 25
-              pods: 25
-            # Overloaded (source) nodes to evict from: above ANY of these.
-            # Tuned for a busy 3-node cluster (cx33, ~8GB): nodes routinely sit
-            # at 50-65% under medium-high traffic, so a 50% source line would
-            # churn every cycle. 70 leaves normal load alone and only acts on
-            # genuine skew. The 25-70 gap zone is the anti-thrash band; e.g.
-            # 56/32/52% memory is left untouched (healthy variance, not skew),
-            # while a post-drain ~17% vs ~75% split clears both gates and
-            # rebalances.
+              cpu: 35
+              memory: 35
+              pods: 35
+            # Move pods from nodes above any of these.
             targetThresholds:
               cpu: 70
               memory: 70
               pods: 70
 
       plugins:
-        # Evictability is decided by DefaultEvictor's args above.
         filter:
           enabled:
             - "DefaultEvictor"
