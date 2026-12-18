@@ -111,6 +111,15 @@ var flagFields = map[string]string{
 	"pod-max-pids": "podPidsLimit",
 }
 
+// flagsOutsideConfigz lists kubelet flags that configz cannot show.
+// --seccomp-default sets KubeletFlags.SeccompDefault, and the kubelet runs with
+// that OR KubeletConfiguration.SeccompDefault (cmd/kubelet/app/server.go,
+// v1.37). configz shows only the configuration field, so it reads false while
+// the flag is in force. Check these on the node instead.
+var flagsOutsideConfigz = map[string]bool{
+	"seccomp-default": true,
+}
+
 // VerifyKubeletConfig compares declared kubelet-args against the kubelet's
 // live /configz document and returns one finding per mismatch. Field names
 // map mechanically: kebab-case flag → camelCase KubeletConfiguration field
@@ -134,6 +143,9 @@ func VerifyKubeletConfig(declared []string, configz []byte) ([]Finding, error) {
 	for _, arg := range declared {
 		name, value, _ := strings.Cut(arg, "=")
 		name = strings.TrimPrefix(strings.TrimPrefix(name, "--"), "--")
+		if flagsOutsideConfigz[name] {
+			continue
+		}
 		field, renamed := flagFields[name]
 		if !renamed {
 			field = kebabToCamel(name)

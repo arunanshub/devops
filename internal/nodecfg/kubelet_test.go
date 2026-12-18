@@ -21,7 +21,7 @@ const configzFixture = `{
     "resolvConf": "/etc/rancher/k3s/resolv.conf",
     "serializeImagePulls": true,
     "podPidsLimit": 4096,
-    "seccompDefault": true
+    "seccompDefault": false
   }
 }`
 
@@ -61,7 +61,7 @@ func TestVerifyKubeletConfigDetectsScalarDrift(t *testing.T) {
 
 func TestVerifyKubeletConfigMapsRenamedFlags(t *testing.T) {
 	findings, err := VerifyKubeletConfig(
-		[]string{"pod-max-pids=4096", "seccomp-default=true"},
+		[]string{"pod-max-pids=4096"},
 		[]byte(configzFixture),
 	)
 	require.NoError(t, err)
@@ -71,6 +71,24 @@ func TestVerifyKubeletConfigMapsRenamedFlags(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, findings, 1)
 	assert.Contains(t, findings[0].Problem, "kubelet has 4096")
+}
+
+// configz shows only KubeletConfiguration.seccompDefault, which stays false when
+// the flag turns the default on. Comparing the two failed a correct rollout on
+// cp-1 (2026-12-19) and rolled the node back.
+func TestVerifyKubeletConfigSkipsSeccompDefaultThatConfigzCannotShow(t *testing.T) {
+	findings, err := VerifyKubeletConfig([]string{"seccomp-default=true"}, []byte(configzFixture))
+	require.NoError(t, err)
+	assert.Empty(t, findings)
+
+	// The skip must not end the check: drift in a later flag still fails.
+	findings, err = VerifyKubeletConfig(
+		[]string{"seccomp-default=true", "pod-max-pids=1024"},
+		[]byte(configzFixture),
+	)
+	require.NoError(t, err)
+	require.Len(t, findings, 1)
+	assert.Contains(t, findings[0].Problem, "pod-max-pids")
 }
 
 func TestVerifyKubeletConfigRejectsBadConfigz(t *testing.T) {
