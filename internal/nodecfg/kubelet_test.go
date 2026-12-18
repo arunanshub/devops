@@ -80,6 +80,15 @@ func TestVerifyKubeletConfigSkipsSeccompDefaultThatConfigzCannotShow(t *testing.
 	findings, err := VerifyKubeletConfig([]string{"seccomp-default=true"}, []byte(configzFixture))
 	require.NoError(t, err)
 	assert.Empty(t, findings)
+
+	// The skip must not end the check: drift in a later flag still fails.
+	findings, err = VerifyKubeletConfig(
+		[]string{"seccomp-default=true", "pod-max-pids=1024"},
+		[]byte(configzFixture),
+	)
+	require.NoError(t, err)
+	require.Len(t, findings, 1)
+	assert.Contains(t, findings[0].Problem, "pod-max-pids")
 }
 
 func TestVerifyKubeletConfigRejectsBadConfigz(t *testing.T) {
