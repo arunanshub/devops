@@ -1,0 +1,12 @@
+# Mutation testing: just test-mutation ./internal/<package>
+mutants:
+  # Each found a test gap that the default types missed: a swapped && and ||,
+  # and a break for a continue that drops the rest of a loop.
+  invert-logical:
+    enabled: true
+  invert-loopctrl:
+    enabled: true
+  # Stays off: it swaps the address-of & as if it were bitwise, the result
+  # does not compile, and gremlins counts that as killed.
+  invert-bitwise:
+    enabled: false

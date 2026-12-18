@@ -33,6 +33,7 @@ yq = "4.55.1"
 yamlfmt = "latest"
 k9s = "latest"
 zizmor = "1.33.1"
+"go:github.com/go-gremlins/gremlins/cmd/gremlins" = "latest"
 
 [env]
 KUBECONFIG = "{{config_root}}/infra/kubeconfig.yaml"
