@@ -151,7 +151,7 @@ test-mutation pkg base="origin/master":
 
 [group('opsctl')]
 build:
-    go build -ldflags="-s -w" -trimpath -o bin/opsctl ./cmd/opsctl
+    GOAMD64=v3 CGO_ENABLED=0 go build -ldflags="-s -w" -trimpath -o bin/opsctl ./cmd/opsctl
 
 [group('opsctl')]
 opsctl *args: build

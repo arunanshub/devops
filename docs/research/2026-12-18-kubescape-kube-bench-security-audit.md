@@ -163,3 +163,18 @@ was checked on all three. Kubelet section (4.x) otherwise passes, including
 Tier 1 items 1–2 in one PR (namespace manifests with warn/audit for all,
 enforce for the zero-violation leaf namespaces, descheduler seccomp). The CI
 `render` job + conftest will show the rendered Namespace diffs.
+
+## Outcome (2026-12-19)
+
+Applied (#433, #441): Tier 1 items 1–2, item 5 (local-path removed,
+`hcloud-volumes-encrypted` default), 6, 7, 10, 11. Verified live: a privileged
+pod in `default` is refused (`baseline`), both apiserver flags on all 3
+servers, configz `podPidsLimit: 4096` / `protectKernelDefaults: true`.
+Seccomp: configz cannot show `--seccomp-default` (KubeletFlags field), so the
+first rollout false-failed and rolled back cp-1; fixed in #441. The 6 affected
+workloads (coredns, metrics-server, hcloud-csi controller/node sidecars,
+vmsingle, velero) were restarted on purpose: all processes report
+`Seccomp: 2`, no EPERM/syscall errors, no restarts.
+
+Not done: secrets encryption, audit logging, ArgoCD admin (deferred by owner);
+items 3–4 (automount, readOnlyRootFilesystem) need per-workload review.
