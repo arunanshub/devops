@@ -144,6 +144,11 @@ ops-diagnose-wireguard node="hetzner-k3s-cp-2" duration="900":
 
 # ── opsctl ─────────────────────────────────────────────────────────────────
 
+# Mutation-test the changed lines of one Go package (e.g. ./internal/nodecfg)
+[group('opsctl')]
+test-mutation pkg base="origin/master":
+    gremlins unleash --diff {{ base }} {{ pkg }}
+
 [group('opsctl')]
 build:
     go build -ldflags="-s -w" -trimpath -o bin/opsctl ./cmd/opsctl

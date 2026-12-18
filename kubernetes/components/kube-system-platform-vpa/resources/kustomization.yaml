@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - vpa-coredns.yaml
   - vpa-metrics-server.yaml
-  - vpa-local-path-provisioner.yaml
   - vpa-hcloud-ccm.yaml
   - vpa-hcloud-csi-controller.yaml
   - vpa-hcloud-csi-node.yaml

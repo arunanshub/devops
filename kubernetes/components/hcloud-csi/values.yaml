@@ -84,8 +84,10 @@ node:
       limits:
         memory: 128Mi
 
-# Not setting as default to avoid conflict with k3s's local-path default.
-# Always specify storageClassName: hcloud-volumes explicitly in PVC specs.
+# hcloud-volumes-encrypted is the default StorageClass: a PVC without
+# storageClassName gets a replicated, LUKS-encrypted volume. k3s's local-path
+# provisioner (node-local, unencrypted) is disabled in
+# nodes/control-plane/etc/rancher/k3s/config.yaml.d/disable-local-storage.yaml.
 storageClasses:
   - name: hcloud-volumes
     defaultStorageClass: false
@@ -93,7 +95,7 @@ storageClasses:
     volumeBindingMode: WaitForFirstConsumer
     allowVolumeExpansion: true
   - name: hcloud-volumes-encrypted
-    defaultStorageClass: false
+    defaultStorageClass: true
     reclaimPolicy: Delete
     volumeBindingMode: WaitForFirstConsumer
     allowVolumeExpansion: true

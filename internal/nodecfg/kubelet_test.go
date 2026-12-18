@@ -19,7 +19,9 @@ const configzFixture = `{
     "evictionSoft": {"memory.available": "1Gi"},
     "evictionSoftGracePeriod": {"memory.available": "2m0s"},
     "resolvConf": "/etc/rancher/k3s/resolv.conf",
-    "serializeImagePulls": true
+    "serializeImagePulls": true,
+    "podPidsLimit": 4096,
+    "seccompDefault": true
   }
 }`
 
@@ -55,6 +57,20 @@ func TestVerifyKubeletConfigDetectsScalarDrift(t *testing.T) {
 	)
 	require.NoError(t, err)
 	require.Len(t, findings, 2, "findings: %v", findings)
+}
+
+func TestVerifyKubeletConfigMapsRenamedFlags(t *testing.T) {
+	findings, err := VerifyKubeletConfig(
+		[]string{"pod-max-pids=4096", "seccomp-default=true"},
+		[]byte(configzFixture),
+	)
+	require.NoError(t, err)
+	assert.Empty(t, findings)
+
+	findings, err = VerifyKubeletConfig([]string{"pod-max-pids=1024"}, []byte(configzFixture))
+	require.NoError(t, err)
+	require.Len(t, findings, 1)
+	assert.Contains(t, findings[0].Problem, "kubelet has 4096")
 }
 
 func TestVerifyKubeletConfigRejectsBadConfigz(t *testing.T) {

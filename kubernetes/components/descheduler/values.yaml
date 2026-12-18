@@ -16,6 +16,12 @@ resources:
 
 priorityClassName: system-cluster-critical
 
+# The chart's container securityContext already meets "restricted" except for
+# the seccomp profile, the one gap that kept the namespace off enforce:restricted.
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
 cmdOptions:
   v: 3
   # dry-run: true  # use when testing policy changes

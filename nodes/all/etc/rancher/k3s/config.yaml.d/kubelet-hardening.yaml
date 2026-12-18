@@ -1,0 +1,16 @@
+# Kubelet hardening from the k3s CIS hardening guide (checks 4.2.13, 4.2.14).
+#
+# protect-kernel-defaults: the kubelet exits instead of rewriting kernel
+# tunables. The ansible baseline role persists the values it checks
+# (setupKernelTunables in k8s pkg/kubelet/cm: vm.overcommit_memory,
+# vm.panic_on_oom, kernel.panic, kernel.panic_on_oops, kernel.keys.root_*).
+# Converge baseline BEFORE this file, or the kubelet fails to start on reboot.
+protect-kernel-defaults: true
+kubelet-arg+:
+  # Pods without a seccomp profile get RuntimeDefault. Privileged containers
+  # stay unconfined. On 2026-12-19 this changed coredns, metrics-server,
+  # hcloud-csi, descheduler, vmsingle and velero only.
+  - "seccomp-default=true"
+  # Per-pod PID cap against fork bombs. The highest pod (grafana) peaked at
+  # 151 threads over 7 days.
+  - "pod-max-pids=4096"

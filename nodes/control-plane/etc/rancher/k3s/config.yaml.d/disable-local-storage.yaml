@@ -1,0 +1,11 @@
+# Removes k3s's packaged local-path-provisioner. No PV uses the local-path
+# StorageClass; it only made a PVC without storageClassName land on node-local,
+# unencrypted, unreplicated disk. hcloud-volumes-encrypted is the default class
+# instead (kubernetes/components/hcloud-csi/values.yaml).
+#
+# "Disabled AddOns are actively uninstalled from the cluster" (docs.k3s.io,
+# packaged components): the Deployment and the StorageClass go away.
+# `disable+` appends; a plain `disable:` would replace the base list from
+# infra/locals.tf and re-deploy traefik and servicelb.
+disable+:
+  - local-storage

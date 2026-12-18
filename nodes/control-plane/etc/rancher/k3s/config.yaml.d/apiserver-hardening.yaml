@@ -1,0 +1,9 @@
+# API server hardening from the k3s CIS hardening guide (v1.29+ block).
+kube-apiserver-arg+:
+  # Projected SA tokens expire on time (1h) instead of being silently extended
+  # to a year. serviceaccount_stale_tokens_total was 0 for 7 days on 2026-12-19,
+  # so no client relies on the extension.
+  - "service-account-extend-token-expiration=false"
+  # Cluster-wide Pod Security default for namespaces without labels. See
+  # psa.yaml next to this directory and the Pod Security section of CLAUDE.md.
+  - "admission-control-config-file=/etc/rancher/k3s/psa.yaml"

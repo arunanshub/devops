@@ -45,6 +45,25 @@ The linter is a **custom** golangci-lint build with the nilaway plugin (`.custom
 
 Go tests in `internal/` test opsctl behaviour with fixtures. They never read `kubernetes/` YAML; manifest invariants belong in `policy/` (see Policy layer).
 
+### Go tests
+
+Tests show how a unit works and how it fails. Write each one to be read.
+
+- Every test guards a behaviour a regression could break, or a bug that already happened. Test through the entry point a caller uses and assert outcomes (the findings, the error), not the calls made inside. A test that restates the implementation proves nothing.
+- No smoke tests ("it runs") and no tests only for coverage. One test per behaviour: extend an existing test before adding one.
+- A new test must fail when you remove the code it guards. Check that once before you commit.
+- The name states the behaviour as a sentence (`TestVerifyKubeletConfigMapsRenamedFlags`). The input, action and expected outcome are visible without opening another file. A short comment says why the behaviour matters.
+- Use `testify` (`require` for preconditions, `assert` for checks). Fake a dependency at its port (a small interface fake, `httptest`), not with a mock that returns fixed values.
+- Use a fuzz test (`func FuzzX`) for code that parses untrusted bytes, and a property test where one example would miss the breaking input. Assert the property, not a copy of the code. Commit a found failure as a named example test.
+- Run `go test -shuffle=on` to surface order dependence. Reproduce a failure on `master` before you call it pre-existing.
+
+**Mutation testing.** Before you report Go work as done, run gremlins on each changed package: `just test-mutation ./internal/<pkg>` (diffs against `origin/master`; it sees only committed changes, so commit first or run `gremlins unleash ./internal/<pkg>` and read the changed lines). `.gremlins.yaml` also enables `invert-logical` and `invert-loopctrl`. A change is well tested when:
+
+1. No `NOT COVERED` mutant sits on a changed line.
+2. A test kills each `LIVED` mutant on a changed line, or the commit names it and says why none can (equivalent mutant, or it needs a drill, not a unit test).
+3. A test asserts each value the change produces. Gremlins swaps operators but never drops an assignment.
+4. Efficacy is a signal, not a target: do not add a test that only asserts the mutated operator.
+
 ### Verification (all exit non-zero on failure)
 
 ```bash
@@ -132,6 +151,12 @@ helmfile installs Cilium, hccm, and ArgoCD; ArgoCD then adopts them. Adoption mu
 ### SOPS file names
 
 `.sops.yaml` encrypts paths matching `(\w+\.)?(secrets|sops)\.ya?ml$`, so name secrets `*.sops.yaml` / `*.secrets.yaml` (sops then refuses to save plaintext there). Before encrypting a Secret from `kubectl get -o yaml`, strip `creationTimestamp`, `resourceVersion` (apply conflict), `uid`, and `ownerReferences` (points at a UID a new cluster lacks → GC deletes the Secret).
+
+### Pod Security Admission
+
+The API server applies a cluster-wide default (`nodes/control-plane/etc/rancher/k3s/psa.yaml`): unlabeled namespaces get `enforce: baseline`, `audit`/`warn: restricted`; only `kube-system` is exempt. Leaf namespaces raise to `enforce: restricted` through their Application's `managedNamespaceMetadata`.
+
+**Trap:** a pod that needs host access (privileged, hostPath, hostNetwork/PID, hostPort) in an unlabeled namespace is refused **silently** — the Deployment/Job is created, ArgoCD shows Synced, but no pod starts; the only trace is a `FailedCreate ... violates PodSecurity` event on the ReplicaSet/Job. Give any node-level tool or one-off debug Job (e.g. kube-bench) a namespace labeled `pod-security.kubernetes.io/enforce: privileged` (`monitoring` and `system-upgrade` already are). Check a new namespace with `kubectl label --dry-run=server --overwrite ns <ns> pod-security.kubernetes.io/enforce=<level>`.
 
 ### ArgoCD sync waves
 

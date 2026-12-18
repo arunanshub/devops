@@ -105,10 +105,16 @@ var evictionMapFlags = map[string]string{
 	"eviction-minimum-reclaim":   "=",
 }
 
+// flagFields lists kubelet flags whose KubeletConfiguration field name is not
+// the camelCase of the flag name.
+var flagFields = map[string]string{
+	"pod-max-pids": "podPidsLimit",
+}
+
 // VerifyKubeletConfig compares declared kubelet-args against the kubelet's
 // live /configz document and returns one finding per mismatch. Field names
 // map mechanically: kebab-case flag → camelCase KubeletConfiguration field
-// (eviction-hard → evictionHard).
+// (eviction-hard → evictionHard), except the flags in flagFields.
 func VerifyKubeletConfig(declared []string, configz []byte) ([]Finding, error) {
 	var doc struct {
 		KubeletConfig map[string]any `json:"kubeletconfig"`
@@ -128,7 +134,10 @@ func VerifyKubeletConfig(declared []string, configz []byte) ([]Finding, error) {
 	for _, arg := range declared {
 		name, value, _ := strings.Cut(arg, "=")
 		name = strings.TrimPrefix(strings.TrimPrefix(name, "--"), "--")
-		field := kebabToCamel(name)
+		field, renamed := flagFields[name]
+		if !renamed {
+			field = kebabToCamel(name)
+		}
 		got, present := doc.KubeletConfig[field]
 
 		if sep, isMap := evictionMapFlags[name]; isMap {
