@@ -107,7 +107,7 @@ resource "cloudflare_zone_setting" "ipv6" {
 resource "cloudflare_zone_setting" "zero_rtt" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "0rtt"
-  value      = "off"
+  value      = "on"
 }
 
 resource "cloudflare_zone_setting" "http3" {
