@@ -7,4 +7,4 @@ resources:
 
 images:
   - name: amazon/aws-cli
-    newTag: "2.44.4@sha256:2fed292da26aacc08ace2be45101615f57b76f26a0c60c9f27a692b93b38746e"
+    newTag: "2.44.5@sha256:bd9128a9f654306a10c8da410eb7f8ee61789c0a514e737a0fedc685e703f4b1"
