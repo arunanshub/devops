@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code (and other agents via the `AGENTS.md` symlink) in this repository.
+Guidance for Claude Code (and other agents via the `AGENTS.md` symlink) in this repository. `internal/` (also `cmd/`) and `policy/` have their own `AGENTS.md` with the rules for Go and Rego work.
 
 ## What this repository is
 
@@ -26,7 +26,7 @@ The git remote (`git@github.com:arunanshub/devops.git`) is also the URL ArgoCD r
 
 ## Commands
 
-Run `mise install` once; `mise.toml` declares every CLI and `mise.lock` pins versions. mise sets `KUBECONFIG` inside the repo only — from another directory (e.g. a scratchpad), pass `--kubeconfig infra/kubeconfig.yaml` or kubectl hits whatever context is current. `kubeseal` 0.36.0 must match the in-cluster sealed-secrets controller.
+Run `mise install` once; `mise.toml` declares every CLI and `mise.lock` pins versions. mise sets `KUBECONFIG` inside the repo only — from another directory (e.g. a scratchpad), pass `--kubeconfig infra/kubeconfig.yaml` or kubectl hits whatever context is current. The `kubeseal` pin in `mise.toml` must match the in-cluster sealed-secrets controller image tag.
 
 `justfile` recipes are the operator entrypoint (`just --list`; groups: infra, k8s, secrets, ansible, ops, verify, check, policy, render). Run them inside the repo so mise provides the tools and `[env]` (`KUBECONFIG`, `K8S_API_ENDPOINT`). Keep a recipe to a few short lines; logic that needs more belongs in the tool that owns it (helmfile, playbooks, kustomize, a `.jq` file) or, as a last resort, in opsctl.
 
@@ -43,26 +43,7 @@ go test -race -run TestName ./internal/mtu/
 
 The linter is a **custom** golangci-lint build with the nilaway plugin (`.custom-gcl.yaml`). Build it with `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0` then `golangci-lint custom`. Stock golangci-lint gives different results.
 
-Go tests in `internal/` test opsctl behaviour with fixtures. They never read `kubernetes/` YAML; manifest invariants belong in `policy/` (see Policy layer).
-
-### Go tests
-
-Tests show how a unit works and how it fails. Write each one to be read.
-
-- Every test guards a behaviour a regression could break, or a bug that already happened. Test through the entry point a caller uses and assert outcomes (the findings, the error), not the calls made inside. A test that restates the implementation proves nothing.
-- No smoke tests ("it runs") and no tests only for coverage. One test per behaviour: extend an existing test before adding one.
-- A new test must fail when you remove the code it guards. Check that once before you commit.
-- The name states the behaviour as a sentence (`TestVerifyKubeletConfigMapsRenamedFlags`). The input, action and expected outcome are visible without opening another file. A short comment says why the behaviour matters.
-- Use `testify` (`require` for preconditions, `assert` for checks). Fake a dependency at its port (a small interface fake, `httptest`), not with a mock that returns fixed values.
-- Use a fuzz test (`func FuzzX`) for code that parses untrusted bytes, and a property test where one example would miss the breaking input. Assert the property, not a copy of the code. Commit a found failure as a named example test.
-- Run `go test -shuffle=on` to surface order dependence. Reproduce a failure on `master` before you call it pre-existing.
-
-**Mutation testing.** Before you report Go work as done, run gremlins on each changed package: `just test-mutation ./internal/<pkg>` (diffs against `origin/master`; it sees only committed changes, so commit first or run `gremlins unleash ./internal/<pkg>` and read the changed lines). `.gremlins.yaml` also enables `invert-logical` and `invert-loopctrl`. A change is well tested when:
-
-1. No `NOT COVERED` mutant sits on a changed line.
-2. A test kills each `LIVED` mutant on a changed line, or the commit names it and says why none can (equivalent mutant, or it needs a drill, not a unit test).
-3. A test asserts each value the change produces. Gremlins swaps operators but never drops an assignment.
-4. Efficacy is a signal, not a target: do not add a test that only asserts the mutated operator.
+Test, mutation-testing and opsctl-scope rules are in `internal/AGENTS.md`. Read them before Go work.
 
 ### Verification (all exit non-zero on failure)
 
@@ -97,7 +78,7 @@ lefthook and CI call these same recipes; the commands live only in `justfile`.
 
 ### Policy layer (rendered manifests)
 
-Manifest intent ("no CPU limits", "CSI runs at critical priority") is enforced by OPA/Rego policies in `policy/`, run with conftest on what Argo CD actually renders:
+Manifest intent is enforced by OPA/Rego policies in `policy/`, run with conftest on what Argo CD actually renders:
 
 ```bash
 just policy-lint              # Regal; fails on warnings (.regal/config.yaml)
@@ -113,18 +94,11 @@ CI renders every same-repo PR (`render` job; repo credentials from the `ARGOCD_R
 
 The justfile puts mise's real tool binaries ahead of its shims: a shim re-applies mise `[env]` and would override render-diff's `KUBECONFIG` with prod's.
 
-Add a rule:
-
-1. One `deny_<id>` per invariant in `policy/kubernetes/<domain>/<domain>.rego`, with a `# METADATA` block: title, and a description of *why* (the incident commit, if any).
-2. Use `data.lib.k8s` helpers (`containers` covers init containers, CronJobs and explicit nulls).
-3. In `<domain>_test.rego`: at least one passing and one failing input. A rule whose bad input doesn't fail is a typo'd rule that silently passes.
-4. A deliberate exception is an exact entry in `policy/data/exceptions.yaml` with a `reason`; never widen a rule to fit one workload.
-
-`--strict --show-builtin-errors` are on everywhere: a runtime type error fails the run instead of silently passing.
+Rego rules for adding a policy are in `policy/AGENTS.md`.
 
 ### Pre-commit and commits
 
-`lefthook.yml` runs: `custom-gcl fmt`/`run`, `go mod tidy`, `tofu fmt`/`validate`, `gitleaks`, `zizmor`, `shellcheck`, `yamlfmt`, `ansible-lint`, `opsctl verify-node-config`, `check-manifests`, `policy-lint`/`policy-test`, and the `check-no-*`/`check-justfile` checks.
+`lefthook.yml` runs the formatters, linters and the `check-*`/`policy-*` recipes on commit; read it for the list.
 
 Commits are SSH-signed with a passphrase-protected key. If signing fails, tell the user (they can load the key into the agent). Never use `--no-gpg-sign`.
 
@@ -133,7 +107,7 @@ Commits are SSH-signed with a passphrase-protected key. If signing fails, tell t
 `docs/runbooks/bootstrap-pitfalls.md` covers each failure.
 
 1. `just infra-apply` — OpenTofu creates servers and the API LB; cloud-init runs `infra/scripts/init.sh.tpl` and writes `infra/kubeconfig.yaml`.
-2. `just k8s-bootstrap` — one `helmfile apply`; `needs:` orders it: Gateway API CRDs → hcloud Secret → hccm → Cilium → ArgoCD → `argocd-bootstrap` (repo SSH Secret, sealed-secrets key, root Application). It refuses once `application/root` exists; ArgoCD owns the cluster from there.
+2. `just k8s-bootstrap` — one `helmfile apply`; `needs:` orders it: hcloud Secret → hccm; Gateway API CRDs + hccm → Cilium; hccm → ArgoCD → `argocd-bootstrap` (repo SSH Secret, sealed-secrets key, root Application). It refuses once `application/root` exists; ArgoCD owns the cluster from there.
 
 The `hcloud-secret` and `argocd-bootstrap` releases render SOPS files through vals `ref+sops://` into the local `raw` chart. They are never adopted by ArgoCD, so the adoption invariant is untouched.
 
@@ -160,7 +134,7 @@ The API server applies a cluster-wide default (`nodes/control-plane/etc/rancher/
 
 ### ArgoCD sync waves
 
-`-2` AppProject · `-1` ArgoCD self-management · `1` Cilium · `2` hccm (and anything needing Cilium CRDs) · `0` everything else.
+A resource syncs one wave after whatever installs the CRDs it uses. `-2` AppProjects, sealed-secrets · `-1` ArgoCD self-management, kured, system-upgrade-controller · `0` (or unset) CRD-free apps, Gateway API CRDs, Traefik, KEDA · `1` Cilium and the CRD-owning charts (VPA, cert-manager, VictoriaMetrics, kube-prometheus-stack) · `2` hccm and users of wave-1 CRDs (VPAs, dashboards, alerts, routes, Velero) · `3` hcloud-csi and its dependents. Copy the wave of the closest existing app: `grep -r sync-wave kubernetes/`.
 
 ### Add a new app
 
@@ -189,13 +163,13 @@ Run `just ansible-check k3s-config` first, then `just ansible-converge k3s-confi
 
 - The Hetzner Cloud Network is IPv4 only. Servers also have public IPv6 on `eth0`.
 - k3s runs with `flannel-backend: none`, `disable-kube-proxy: true`, `disable-cloud-controller: true`. Cilium is the CNI and the kube-proxy replacement (socket LB, BPF host routing, BPF masquerade).
-- **VXLAN tunnel mode is required**: the Hetzner network cannot carry the pod CIDRs of multiple ClusterMesh clusters. hccm still provides LoadBalancer services and node labels, but no pod routes.
-- WireGuard encrypts pod-to-pod traffic between nodes (`persistentKeepalive: 25s`); the traffic flows over `enp7s0`. `nodeEncryption: true` is a **no-op** (all 3 nodes carry the default opt-out label `node-role.kubernetes.io/control-plane`). Never force it on — it causes a key-rotation deadlock, and Cilium v1.22 removes the option.
+- **Cilium runs VXLAN tunnel mode by choice, not necessity** (`docs/adr/2026-05-09-cilium-overlay-routing-adr.md`). hccm does create Hetzner pod routes, but native routing needs a host route on every node and would send node→remote-pod traffic (API server → webhooks) unencrypted. Read the ADR's "Revisited" note before proposing native routing.
+- WireGuard encrypts all cross-node overlay traffic, pod-to-pod and node-to-pod (`persistentKeepalive: 25s`, strict mode fail-closed); it flows over `enp7s0`. `nodeEncryption: true` is a **no-op** (all 3 nodes carry the default opt-out label `node-role.kubernetes.io/control-plane`). Never force it on — it causes a key-rotation deadlock, and Cilium v1.22 removes the option.
 - **Pods use netkit (Layer 3)**, `bpf.datapathMode: netkit`. A node cannot switch between veth and netkit in place: changing the mode needs a drain and a reboot of each node.
 - **MTU is critical.** `enp7s0` 1450 → `cilium_wg0` 1355 (−95 WireGuard) → overlay route clamp 1305 (−50 VXLAN). Pod `eth0` stays 1450. PMTUD runs in `always` mode so oversized UDP/ICMP gets ICMP feedback instead of a silent drop. Run `just verify-mtu` after any Cilium change; see `docs/incidents/cilium-mtu-overlay-networking.md`.
 - The Hetzner virtio NICs have 1 queue and no UDP-tunnel offload, so VXLAN+WireGuard costs real kernel CPU under load. BIG TCP is not possible (needs no tunnel and no encryption), and RPS does not help (2 WireGuard flows per node).
 - Cilium agents reach the API server at `K8S_API_ENDPOINT` (default `10.0.0.100`, the private Hetzner LB in front of all control planes).
-- Admin access uses the bootstrap control plane's public IPv6; `infra/firewall.tf` gates public `6443` on `var.home_ip`. The API LB's public IPv4 is in the k3s TLS SANs for a future public-LB admin path, not the current kubeconfig endpoint.
+- Admin access uses the bootstrap control plane's public IPv6; `infra/firewall.tf` gates public `22` and `6443` on `var.home_ip` (`TF_VAR_home_ip` in `infra/secrets.yaml`). If kubectl or ssh times out, the home IPv6 prefix has usually changed: update it there and apply only the two `hcloud_firewall` resources. The API LB's public IPv4 is in the k3s TLS SANs for a future public-LB admin path, not the current kubeconfig endpoint.
 
 ## Doc-backed changes only (hard rule)
 
@@ -215,6 +189,9 @@ Two traps:
 - Change the kustomize source path in `kubernetes/root-application.yaml` in the same commit that moves the directories. ArgoCD reads the source from the in-cluster object; if the old `kustomization.yaml` is gone it falls back to plain-directory mode, applies every YAML it finds, and with `prune: true` can delete every app and the root. Run `just k8s-root-apply` **first**, then push the commit that removes the old entry point (`docs/runbooks/kustomize-overlay-restructure.md`).
 - Run the Ansible inventory during a `tofu apply` (no per-node guard for an empty IPv6 → `ansible_host: ""`).
 - Re-enable ArgoCD auto-sync before a deleted PVC fully disappears (the volume can rebind to the old claim).
+- Print decrypted or rendered secrets (`sops -d`, `helmfile template`, `kubectl get secret -o yaml`). Compare values by per-key sha256.
+- Apply unrelated drift from `tofu plan`. Cloudflare settings toggled in the dashboard (e.g. `zero_rtt`) show up as reverts; ask, and declare a wanted setting in HCL. Use `-target` for a scoped change.
+- Trust an ADR or research doc without checking it against the live cluster and current code; several have outdated claims.
 
 ## Files worth reading once
 

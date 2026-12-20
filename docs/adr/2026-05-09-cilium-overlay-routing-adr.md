@@ -125,3 +125,28 @@ Revisit native routing only if:
   Cilium restart, HCCM restart, and future worker pools.
 
 Until then, prefer boring correctness over native-routing performance.
+
+## Revisited 2026-12-20
+
+Status: still Accepted. Checked against the live cluster and Cilium v1.20.6 source.
+
+Still true:
+
+- hccm creates the Hetzner pod routes (`10.42.0.0/24 -> 10.0.0.2`, `10.42.1.0/24 -> 10.0.0.4`, `10.42.2.0/24 -> 10.0.0.3`).
+- No node has a `10.42.0.0/16` route. DHCP pushes only `10.0.0.0/16 via 10.0.0.1 dev enp7s0`, and other nodes are reached through that gateway, so `autoDirectNodeRoutes` cannot work. Native routing still needs `10.42.0.0/16 via 10.0.0.1 dev enp7s0` on every node (netplan drop-in with `on-link: true`).
+- WireGuard was already on during the May failure, so it does not remove the need for that route.
+
+Changed since this ADR:
+
+- Cilium Gateway API is now disabled (`enable-gateway-api: "false"`); Traefik serves Gateway API.
+- The Ansible `baseline` role exists (since 2026-05-10), so carrying a host route is cheaper than it was.
+- WireGuard strict mode (2026-07-16) and netkit (2026-10-23) were added.
+
+New cost of native routing, not known in May:
+
+- In tunnel mode, `wg_maybe_redirect_to_encrypt()` sends every overlay packet to `cilium_wg0` (`overlay_encrypt`), so node-to-remote-pod traffic is encrypted today.
+- In native mode, `encrypt_src_matches_policy()` skips `HOST_ID` sources unless node encryption is on, and `strict_allow()` allows packets from the `cilium_host` address. Node encryption is a no-op here (all nodes carry the control-plane opt-out label) and must not be forced. So API server -> webhook, API server -> metrics-server, and Cilium health traffic would cross the Hetzner network in plaintext.
+
+Gain of native routing: cross-node pod route MTU 1305 -> 1355 and one less encap/decap per packet. The "measured bottleneck" criterion is still not met: the cluster is CPU-idle; the 2026-10-23 load test names VXLAN-in-WireGuard as the next ceiling, not a current one.
+
+Add to "Reconsider When": a way to encrypt node-to-pod traffic without node encryption, or an accepted plaintext risk for it.
