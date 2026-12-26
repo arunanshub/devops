@@ -23,10 +23,10 @@ uv = "latest"
 # velero CLI must match the in-cluster server (velero/velero image tag).
 velero = "1.19.0"
 # Operator recipes live in justfile; mise provides the tools and [env].
-just = "1.59.0"
+just = "1.60.0"
 # Policy layer: conftest runs policy/ on manifests rendered by argocd-diff-preview (in k3d).
 conftest = "0.71.1"
-regal = "0.43.0"
+regal = "0.45.0"
 "github:dag-andersen/argocd-diff-preview" = "v0.2.20"
 k3d = "5.9.0"
 yq = "4.55.1"
