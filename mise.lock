@@ -50,44 +50,51 @@ url_api = "https://api.github.com/repos/FiloSottile/age/releases/assets/81776540
 provenance = "github-attestations"
 
 [[tools."aqua:cilium/hubble"]]
-version = "1.20.5"
+version = "1.20.6"
 backend = "aqua:cilium/hubble"
 specifiers = ["latest"]
 
 [tools."aqua:cilium/hubble"."platforms.linux-arm64"]
-checksum = "sha256:6fbc624ae32749d2e9f7021ffbc2c1ea3fb08c308c26f64e901e044285c03bf4"
-url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009814"
+checksum = "sha256:c4ba7cf8b8b8f35eca65cdd105db191695a8c34c733a46e141196eddfc94e184"
+checksum_source = "mise-versions"
+url = "https://github.com/cilium/hubble/releases/download/v1.20.6/hubble-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/914841274"
 
 [tools."aqua:cilium/hubble"."platforms.linux-arm64-musl"]
-checksum = "sha256:6fbc624ae32749d2e9f7021ffbc2c1ea3fb08c308c26f64e901e044285c03bf4"
-url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009814"
+checksum = "sha256:c4ba7cf8b8b8f35eca65cdd105db191695a8c34c733a46e141196eddfc94e184"
+checksum_source = "mise-versions"
+url = "https://github.com/cilium/hubble/releases/download/v1.20.6/hubble-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/914841274"
 
 [tools."aqua:cilium/hubble"."platforms.linux-x64"]
-checksum = "sha256:d69b44afe87cb66d10c6e45b03c0c8e2996d78f1c41b7b968d7d96c03ea4b12f"
-url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009817"
+checksum = "sha256:58859137eee2064053d4d24adb73b16093f09c605ce9460f065b734bfe79aca2"
+checksum_source = "mise-versions"
+url = "https://github.com/cilium/hubble/releases/download/v1.20.6/hubble-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/914841280"
 
 [tools."aqua:cilium/hubble"."platforms.linux-x64-musl"]
-checksum = "sha256:d69b44afe87cb66d10c6e45b03c0c8e2996d78f1c41b7b968d7d96c03ea4b12f"
-url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009817"
+checksum = "sha256:58859137eee2064053d4d24adb73b16093f09c605ce9460f065b734bfe79aca2"
+checksum_source = "mise-versions"
+url = "https://github.com/cilium/hubble/releases/download/v1.20.6/hubble-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/914841280"
 
 [tools."aqua:cilium/hubble"."platforms.macos-arm64"]
-checksum = "sha256:956323d39eabd372b836c9648250fd44341082ccd0aebb12177b6fb222cad9be"
-url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009815"
+checksum = "sha256:7cb9c0df0a9bd8703f6f3bbcfde6f4ab44cc88c2d005110de5d1d5202093486b"
+checksum_source = "mise-versions"
+url = "https://github.com/cilium/hubble/releases/download/v1.20.6/hubble-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/914841273"
 
 [tools."aqua:cilium/hubble"."platforms.macos-x64"]
-checksum = "sha256:0e46db9a5dd407548f21b22b4db249f8fec35e6ef18a72becf79f614adb82c0e"
-url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009812"
+checksum = "sha256:ed64e3432131d64209614f7ad38062f95ec3913326cdc331ae0905612f777c39"
+checksum_source = "mise-versions"
+url = "https://github.com/cilium/hubble/releases/download/v1.20.6/hubble-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/914841268"
 
 [tools."aqua:cilium/hubble"."platforms.windows-x64"]
-checksum = "sha256:335e4b5897a9e07becbb1940d465fe4b8ce7a077fb87cd27fcbc3d9784f12507"
-url = "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/846009805"
+checksum = "sha256:f51e2dbfd89dab4a68be666a7c95dcbb07ac82e2bf66b560a24fe1f7bd54a1c4"
+checksum_source = "mise-versions"
+url = "https://github.com/cilium/hubble/releases/download/v1.20.6/hubble-windows-amd64.tar.gz"
+url_api = "https://api.github.com/repos/cilium/hubble/releases/assets/914841284"
 
 [[tools.argocd]]
 version = "3.6.7"
@@ -366,7 +373,7 @@ checksum = "sha256:d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1
 url = "https://dl.google.com/go/go1.27.5.windows-amd64.zip"
 
 [[tools."go:github.com/go-gremlins/gremlins/cmd/gremlins"]]
-version = "0.9.2"
+version = "0.10.2"
 backend = "go:github.com/go-gremlins/gremlins/cmd/gremlins"
 specifiers = ["latest"]
 
@@ -811,51 +818,51 @@ url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/87
 provenance = "github-attestations"
 
 [[tools.opentofu]]
-version = "1.13.12"
+version = "1.13.13"
 backend = "aqua:opentofu/opentofu"
 specifiers = ["latest"]
 
 [tools.opentofu."platforms.linux-arm64"]
-checksum = "sha256:527353c62e14b9204064511e0b41edf01891e920f4ae916bf729513ac850ddc1"
+checksum = "sha256:379df860e3b0961bb78d25762a6ef2b670a461cf40df4da9684221b4d9625a8e"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896042692"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922255874"
 
 [tools.opentofu."platforms.linux-arm64-musl"]
-checksum = "sha256:527353c62e14b9204064511e0b41edf01891e920f4ae916bf729513ac850ddc1"
+checksum = "sha256:379df860e3b0961bb78d25762a6ef2b670a461cf40df4da9684221b4d9625a8e"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896042692"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922255874"
 
 [tools.opentofu."platforms.linux-x64"]
-checksum = "sha256:febcebe26ebe2929634b30af516666aa37ca41a96d327c05282180e3f135eaa7"
+checksum = "sha256:a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896042155"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922254670"
 
 [tools.opentofu."platforms.linux-x64-musl"]
-checksum = "sha256:febcebe26ebe2929634b30af516666aa37ca41a96d327c05282180e3f135eaa7"
+checksum = "sha256:a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896042155"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922254670"
 
 [tools.opentofu."platforms.macos-arm64"]
-checksum = "sha256:12f61c1179823f2026f62c98c47bbb1a877e6a0b31a895adb864ede393dab655"
+checksum = "sha256:adc367bc4250e6654d937750c45c9d07eab312ada42dabbb9c5d52faaa0e1268"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896041375"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922252302"
 
 [tools.opentofu."platforms.macos-x64"]
-checksum = "sha256:b6c95b9491f2c724a9a74c654e71a627a3a81a347543733f47bc2c9bce7e51ac"
+checksum = "sha256:a6af28fad7da89039391e2b5f9b1fc98ea022c974f839f00b12caee41a102530"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896041362"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922252301"
 
 [tools.opentofu."platforms.windows-x64"]
-checksum = "sha256:671e55548bfb619793a1bc0f52c01f0f040a7c48696de4d973689871f429e5b9"
+checksum = "sha256:673b2b4ceb26ed53a72ff12f66deba083d0f67f6acedd37974111a44372173c4"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_windows_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/896043207"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_windows_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/922257110"
 
 [[tools.python]]
 version = "3.15.3"
